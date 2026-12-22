@@ -1,0 +1,304 @@
+{
+  "deney_adi": "d04_seyrek_budama_lambda2",
+  "aciklama": "Merkezi SciPy Fiedler vs sıcak başlangıçlı dağıtık güç iterasyonu (N=3, B1, B2)",
+  "yaml_dosyasi": "d04_seyrek_budama_lambda2.yaml",
+  "zaman_damgasi_utc": "2026-12-21T05:04:24.906817+00:00",
+  "ortam": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "numba": "0.68.1"
+  },
+  "tahmin": {
+    "deney_adi": "d04_seyrek_budama_lambda2",
+    "tahmin": "dagitik kestirim yakinsar",
+    "gerekce": "Sicak baslangicli guc iterasyonu N=3 ve B1'de merkezi eigvalsh'a yaklasir.",
+    "zaman_damgasi_utc": "2026-12-21T05:04:22.650014+00:00"
+  },
+  "satirlar": [
+    {
+      "senaryo": "n3_spektral",
+      "dugum_sayisi": 3,
+      "kenar_sayisi": 4,
+      "algoritma": "merkezi_fiedler_scipy",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.29510000604204834,
+        "medyan_ms": 0.3167000104440376,
+        "maks_ms": 0.3383000148460269,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 21308,
+        "tepe_bellek_mb": 0.020320892333984375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 96,
+        "artik_ag_csr_bayt": 280,
+        "yardimci_dizi_bayt": 75,
+        "toplam_muhendislik_bayt": 355
+      },
+      "sonuc": {
+        "algoritma": "merkezi_fiedler_scipy",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 570577,
+        "taktik_fayda": 0.5705771365940052,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "lambda2": 0.5705771365940052
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "N3_spektral"
+      }
+    },
+    {
+      "senaryo": "n3_spektral",
+      "dugum_sayisi": 3,
+      "kenar_sayisi": 4,
+      "algoritma": "dagitik_fiedler",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.24880000273697078,
+        "medyan_ms": 0.2673499984666705,
+        "maks_ms": 0.28589999419637024,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 2734,
+        "tepe_bellek_mb": 0.0026073455810546875
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 96,
+        "artik_ag_csr_bayt": 280,
+        "yardimci_dizi_bayt": 75,
+        "toplam_muhendislik_bayt": 355
+      },
+      "sonuc": {
+        "algoritma": "dagitik_fiedler",
+        "katman": "ogretim",
+        "toplam_akis": 10,
+        "toplam_maliyet": 570577,
+        "taktik_fayda": 0.5705771366002089,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 30,
+          "artirici_yol_sayisi": 40
+        },
+        "ek": {
+          "lambda2": 0.5705771366002089,
+          "iterasyon": 10,
+          "mesaj_sayisi": 40
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "N3_spektral"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "merkezi_fiedler_scipy",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.308599992422387,
+        "medyan_ms": 0.3303499979665503,
+        "maks_ms": 0.3521000035107136,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 9600,
+        "tepe_bellek_mb": 0.0091552734375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "merkezi_fiedler_scipy",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 152801,
+        "taktik_fayda": 0.15280051854603005,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "lambda2": 0.15280051854603005
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "dagitik_fiedler",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 3.2287999929394573,
+        "medyan_ms": 3.234049989259802,
+        "maks_ms": 3.2392999855801463,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 2704,
+        "tepe_bellek_mb": 0.0025787353515625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "dagitik_fiedler",
+        "katman": "ogretim",
+        "toplam_akis": 88,
+        "toplam_maliyet": 152805,
+        "taktik_fayda": 0.1528049104019444,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 880,
+          "artirici_yol_sayisi": 2464
+        },
+        "ek": {
+          "lambda2": 0.1528049104019444,
+          "iterasyon": 88,
+          "mesaj_sayisi": 2464
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "merkezi_fiedler_scipy",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.7351000094786286,
+        "medyan_ms": 0.7729500066488981,
+        "maks_ms": 0.8108000038191676,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 119448,
+        "tepe_bellek_mb": 0.11391448974609375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "merkezi_fiedler_scipy",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 192951,
+        "taktik_fayda": 0.1929511890346685,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "lambda2": 0.1929511890346685
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "dagitik_fiedler",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 88.1064000132028,
+        "medyan_ms": 88.82765000453219,
+        "maks_ms": 89.54889999586158,
+        "tekrar": 2,
+        "tepe_bellek_bayt": 13164,
+        "tepe_bellek_mb": 0.012554168701171875
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "dagitik_fiedler",
+        "katman": "ogretim",
+        "toplam_akis": 250,
+        "toplam_maliyet": 233395,
+        "taktik_fayda": 0.23339493177086001,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 15000,
+          "artirici_yol_sayisi": 200000
+        },
+        "ek": {
+          "lambda2": 0.23339493177086001,
+          "iterasyon": 250,
+          "mesaj_sayisi": 200000
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    }
+  ]
+}

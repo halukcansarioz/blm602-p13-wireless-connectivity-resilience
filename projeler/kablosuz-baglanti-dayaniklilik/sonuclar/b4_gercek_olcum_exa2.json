@@ -1,0 +1,55 @@
+{
+  "host": "15_EXA2",
+  "arch": "ARM64 20T, 121 GiB RAM",
+  "compiler": "g++ -std=c++20 -O3",
+  "olcumler": [
+    {
+      "n": 100000,
+      "m_undirected": 500000,
+      "build_ms": 11.8525,
+      "tarjan_ms": 4.8217,
+      "dijkstra_ms": 0.01976,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.164762,
+      "csr_bytes": 12400004,
+      "peak_rss_kb": 23416
+    },
+    {
+      "n": 500000,
+      "m_undirected": 2500000,
+      "build_ms": 61.1842,
+      "tarjan_ms": 19.9487,
+      "dijkstra_ms": 1.08676,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.115681,
+      "csr_bytes": 62000004,
+      "peak_rss_kb": 106132
+    },
+    {
+      "n": 1000000,
+      "m_undirected": 5000000,
+      "build_ms": 111.234,
+      "tarjan_ms": 39.3033,
+      "dijkstra_ms": 2.24982,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.333423,
+      "csr_bytes": 124000004,
+      "peak_rss_kb": 209816
+    },
+    {
+      "n": 2000000,
+      "m_undirected": 10000000,
+      "build_ms": 230.795,
+      "tarjan_ms": 77.0923,
+      "dijkstra_ms": 4.03947,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.431239,
+      "csr_bytes": 248000004,
+      "peak_rss_kb": 416856
+    }
+  ]
+}

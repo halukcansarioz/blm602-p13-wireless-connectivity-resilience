@@ -1,0 +1,16 @@
+deney_adi: d04_seyrek_budama_lambda2
+aciklama: Merkezi SciPy Fiedler vs sıcak başlangıçlı dağıtık güç iterasyonu (N=3, B1, B2)
+tekrar: 2
+isinma: 0
+algoritmalar:
+  - merkezi_fiedler_scipy
+  - dagitik_fiedler
+senaryolar:
+  - ad: n3_spektral
+    tur: uc_dugum_spektral
+  - ad: b0_el_izi
+    tur: b0
+  - ad: b1_bina_60
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 42

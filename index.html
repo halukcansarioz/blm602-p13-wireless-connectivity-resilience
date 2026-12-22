@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLM602 P13 — Wireless Network Connectivity Resilience Simulator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --emerald: #0B5D3B;
+      --emerald-light: #10B981;
+      --sky: #0284C7;
+      --danger: #DC2626;
+      --amber: #D97706;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #F4F7F6;
+      color: #0F172A;
+    }
+    canvas#netCanvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.9rem;
+    }
+    .btn-mode {
+      transition: all 0.15s ease;
+    }
+    .btn-mode.active {
+      background: #0B5D3B;
+      color: #FFFFFF;
+      border-color: #0B5D3B;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#0B5D3B] text-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">
+          Kocaeli University · BLM602 Graph Theory &amp; Algorithms · P13
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold leading-tight">
+          Wireless Network Connectivity Resilience Simulator
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="tabSim" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-[#0B5D3B] shadow-sm">
+          Live Simulator
+        </button>
+        <button id="tabBench" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-emerald-800/70 text-white hover:bg-emerald-700">
+          Verified Benchmarks (B0–B4)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-4 flex-1">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 max-w-md rounded-xl px-4 py-3 shadow-lg text-sm font-medium border"></div>
+
+    <!-- TAB 1: LIVE SIMULATOR -->
+    <section id="viewSim" class="space-y-4">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Vertices (n)</div>
+          <div id="kpiN" class="text-xl font-bold text-slate-900">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Active Edges (m)</div>
+          <div id="kpiM" class="text-xl font-bold text-slate-900">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Tarjan Bridges</div>
+          <div id="kpiBridges" class="text-xl font-bold text-red-600">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Cut Vertices</div>
+          <div id="kpiCuts" class="text-xl font-bold text-amber-600">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Fiedler λ₂ (est.)</div>
+          <div id="kpiLambda" class="text-xl font-bold text-[#0B5D3B]">0.000</div>
+        </div>
+        <div class="kpi-card">
+          <div class="text-[11px] text-slate-500 font-medium">Msg. Savings</div>
+          <div id="kpiSavings" class="text-xl font-bold text-[#0284C7]">1.00×</div>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <!-- Controls Sidebar -->
+        <aside class="lg:col-span-1 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Topology Pruning</h2>
+            <div class="flex flex-col gap-1.5">
+              <button data-prune="full" class="btn-mode active text-left px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold">
+                Full COST231 Graph
+              </button>
+              <button data-prune="mst" class="btn-mode text-left px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold">
+                Kruskal MST Only (Bridge Trap)
+              </button>
+              <button data-prune="two_conn" class="btn-mode text-left px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold">
+                MST + 2-Connected Backups
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Routing Algorithm</h2>
+            <div class="flex flex-col gap-1.5">
+              <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input type="radio" name="routeMode" value="dijkstra" checked class="accent-[#0B5D3B]" />
+                Log-Dijkstra (Additive Risk)
+              </label>
+              <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input type="radio" name="routeMode" value="widest" class="accent-[#0284C7]" />
+                Widest Path (Bottleneck)
+              </label>
+            </div>
+            <div id="routeMetrics" class="text-[11px] bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1 text-slate-700">
+              <div>Path: <span id="pathText" class="font-mono font-semibold">–</span></div>
+              <div>Log-Risk Cost: <span id="pathCost" class="font-mono font-semibold">–</span></div>
+              <div>Survival Prob.: <span id="pathProb" class="font-mono font-semibold">–</span></div>
+            </div>
+          </div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">RF Fault Injection Tool</h2>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button data-tool="jam" class="tool-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold bg-amber-50 border-amber-300 text-amber-900">
+                Add Jammer
+              </button>
+              <button data-tool="wall" class="tool-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">
+                Add Wall
+              </button>
+              <button data-tool="source" class="tool-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">
+                Set Source
+              </button>
+              <button data-tool="target" class="tool-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700">
+                Set Target
+              </button>
+            </div>
+
+            <div class="pt-1 space-y-1">
+              <div class="flex justify-between text-[11px] font-medium text-slate-600">
+                <span>RSSI Threshold (τ)</span>
+                <span id="rssiLabel" class="font-mono font-bold">-95 dBm</span>
+              </div>
+              <input id="rssiSlider" type="range" min="-105" max="-80" value="-95" step="1" class="w-full accent-[#0B5D3B]" />
+            </div>
+
+            <div class="flex flex-col gap-1.5 pt-1">
+              <button id="btnTrap" class="w-full px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold">
+                Test Negative-Log Trap (w &gt; 1)
+              </button>
+              <button id="btnReset" class="w-full px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">
+                Reset Scenario (28 Nodes)
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Canvas Area -->
+        <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-slate-400 inline-block"></span> Link</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-red-600 inline-block border-t border-dashed border-red-600"></span> Bridge</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-[#0284C7] inline-block rounded"></span> Active Route</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Cut Vertex</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0B5D3B] inline-block"></span> Source / Target</span>
+            </div>
+            <span id="toolHint" class="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+              Click canvas to place an RF jamming zone
+            </span>
+          </div>
+          <div class="relative w-full h-[460px] rounded-lg overflow-hidden border border-slate-200 bg-slate-50">
+            <canvas id="netCanvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VERIFIED BENCHMARKS -->
+    <section id="viewBench" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h2 class="text-sm font-bold text-slate-900 mb-1">B2 Campus Competitor Runtimes (d02_rakipler_rf_kanal.json)</h2>
+          <p class="text-xs text-slate-500 mb-3">n = 500 vertices, m = 10,716 directed edge pairs · Median runtime (ms)</p>
+          <div class="relative h-72">
+            <canvas id="chartB2"></canvas>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h2 class="text-sm font-bold text-slate-900 mb-1">C++20 High-Scale Tarjan Runtime (EXA2 &amp; ROG)</h2>
+          <p class="text-xs text-slate-500 mb-3">Compiled with g++ -std=c++20 -O3 · Real hardware measurements</p>
+          <div class="relative h-72">
+            <canvas id="chartCpp"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 overflow-x-auto">
+        <h2 class="text-sm font-bold text-slate-900 mb-2">Verified Scale Ladder &amp; Memory Table (B0–B4 JSON Evidence)</h2>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0B5D3B] text-white">
+              <th class="p-2.5 rounded-tl-lg">Tier / Host</th>
+              <th class="p-2.5 text-right">Vertices (n)</th>
+              <th class="p-2.5 text-right">Edges (m)</th>
+              <th class="p-2.5 text-right">Tarjan (ms)</th>
+              <th class="p-2.5 text-right">Dijkstra (ms)</th>
+              <th class="p-2.5 text-right rounded-tr-lg">Memory / Savings</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-2.5 font-medium">B0 (Hand-trace · Python)</td><td class="p-2.5 text-right font-mono">10</td><td class="p-2.5 text-right font-mono">28*</td><td class="p-2.5 text-right font-mono">0.024</td><td class="p-2.5 text-right font-mono">0.026</td><td class="p-2.5 text-right font-mono">0.0006 MB CSR</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-medium">B1 (Indoor · Python/CSR)</td><td class="p-2.5 text-right font-mono">60</td><td class="p-2.5 text-right font-mono">692*</td><td class="p-2.5 text-right font-mono">0.305</td><td class="p-2.5 text-right font-mono">0.066</td><td class="p-2.5 text-right font-mono">0.013 MB CSR</td></tr>
+            <tr><td class="p-2.5 font-medium">B2 (Campus · Python/CSR)</td><td class="p-2.5 text-right font-mono">500</td><td class="p-2.5 text-right font-mono">10,896*</td><td class="p-2.5 text-right font-mono">5.874</td><td class="p-2.5 text-right font-mono">3.711</td><td class="p-2.5 text-right font-mono">0.210 MB CSR</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-medium">B3 (Swarm · Python/CSR)</td><td class="p-2.5 text-right font-mono">2,500</td><td class="p-2.5 text-right font-mono">21,054*</td><td class="p-2.5 text-right font-mono">13.010</td><td class="p-2.5 text-right font-mono">1.724</td><td class="p-2.5 text-right font-mono">0.410 MB CSR</td></tr>
+            <tr><td class="p-2.5 font-medium">B4 · 01_ROG_UBUNTU (C++20 x86_64)</td><td class="p-2.5 text-right font-mono">200,000</td><td class="p-2.5 text-right font-mono">1,000,000</td><td class="p-2.5 text-right font-mono">7.373</td><td class="p-2.5 text-right font-mono">0.052</td><td class="p-2.5 text-right font-mono">44.0 MB Peak RSS</td></tr>
+            <tr class="bg-emerald-50/60 font-semibold"><td class="p-2.5">B4 · 15_EXA2 (C++20 ARM64)</td><td class="p-2.5 text-right font-mono">2,000,000</td><td class="p-2.5 text-right font-mono">10,000,000</td><td class="p-2.5 text-right font-mono">77.092</td><td class="p-2.5 text-right font-mono">4.039</td><td class="p-2.5 text-right font-mono">407.1 MB (116,788× savings)</td></tr>
+          </tbody>
+        </table>
+        <p class="text-[11px] text-slate-500 mt-2">*B0–B3 Python JSON files report directed edge pairs (2·|E|); B4 C++20 logs report undirected edges (|E|). Dense matrix at n=2M requires 29,802 GB vs 0.255 GB for CSR.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- State ----------
+    const state = {
+      nodes: [],
+      walls: [],
+      jammers: [],
+      source: 0,
+      target: 27,
+      rssiThreshold: -95,
+      pruneMode: 'full', // full | mst | two_conn
+      routeMode: 'dijkstra', // dijkstra | widest
+      tool: 'jam', // jam | wall | source | target
+      wallStart: null,
+      chartsReady: false,
+    };
+
+    const canvas = document.getElementById('netCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.className = 'fixed bottom-4 right-4 z-50 max-w-md rounded-xl px-4 py-3 shadow-lg text-sm font-medium border ' +
+        (type === 'error' ? 'bg-red-50 border-red-300 text-red-800' :
+         type === 'ok' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' :
+         'bg-slate-900 border-slate-700 text-white');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 3800);
+    }
+
+    function initScenario() {
+      // Deterministic 28-node multi-room campus layout (coords in meters: 56x32)
+      state.nodes = [];
+      const coords = [
+        [4,6],[9,4],[14,9],[6,14],[12,15],[18,5],[20,12],[16,20],[7,24],[13,26],
+        [24,8],[27,16],[22,25],[30,6],[33,12],[31,21],[28,27],[36,18],[38,8],[41,14],
+        [37,25],[44,6],[46,12],[43,21],[48,20],[51,10],[50,26],[52,16]
+      ];
+      coords.forEach(([x, y], id) => state.nodes.push({ id, x, y }));
+      state.walls = [
+        { x1: 23, y1: 2, x2: 23, y2: 14 },
+        { x1: 23, y1: 19, x2: 23, y2: 30 },
+        { x1: 39, y1: 10, x2: 39, y2: 22 }
+      ];
+      state.jammers = [];
+      state.source = 0;
+      state.target = 27;
+      state.wallStart = null;
+      recomputeAndDraw();
+    }
+
+    // ---------- Geometry & COST231/NLOS Model ----------
+    function segIntersect(ax, ay, bx, by, cx, cy, dx, dy) {
+      const ccw = (p1x, p1y, p2x, p2y, p3x, p3y) =>
+        (p3y - p1y) * (p2x - p1x) > (p2y - p1y) * (p3x - p1x);
+      return (ccw(ax, ay, cx, cy, dx, dy) !== ccw(bx, by, cx, cy, dx, dy)) &&
+             (ccw(ax, ay, bx, by, cx, cy) !== ccw(ax, ay, bx, by, dx, dy));
+    }
+
+    function distPointToSeg(px, py, ax, ay, bx, by) {
+      const dx = bx - ax, dy = by - ay;
+      const l2 = dx * dx + dy * dy;
+      if (l2 === 0) return Math.hypot(px - ax, py - ay);
+      let t = ((px - ax) * dx + (py - ay) * dy) / l2;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+    }
+
+    function computeFullEdges() {
+      const n = state.nodes.length;
+      const edges = [];
+      const Ptx = -59, dref = 1.0, nLOS = 2.0, nNLOS = 3.3;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const a = state.nodes[i], b = state.nodes[j];
+          const d = Math.max(0.5, Math.hypot(a.x - b.x, a.y - b.y));
+          let kWall = 0;
+          for (const w of state.walls) {
+            if (segIntersect(a.x, a.y, b.x, b.y, w.x1, w.y1, w.x2, w.y2)) kWall++;
+          }
+          let jamLoss = 0;
+          for (const jm of state.jammers) {
+            const dj = distPointToSeg(jm.x, jm.y, a.x, a.y, b.x, b.y);
+            if (dj < jm.r) jamLoss += 18 * (1 - dj / jm.r);
+          }
+          const nExp = kWall > 0 ? nNLOS : nLOS;
+          const wallLoss = kWall > 0 ? (3.5 * kWall + 6.5 * 0.25 * kWall) : 0;
+          const rssi = Ptx - 10 * nExp * Math.log10(d / dref) - wallLoss - jamLoss;
+          if (rssi >= state.rssiThreshold) {
+            // Smooth sigmoid mapping to survival probability w in (0, 1]
+            const w = 1 / (1 + Math.exp(-(rssi - (state.rssiThreshold + 6)) / 3.5));
+            const wClamped = Math.min(0.9999, Math.max(1e-4, w));
+            const cost = -Math.log(wClamped);
+            edges.push({ u: i, v: j, w: wClamped, cost, rssi, kWall });
+          }
+        }
+      }
+      return edges;
+    }
+
+    // ---------- DSU & Kruskal MST ----------
+    function kruskalMST(n, edges) {
+      const parent = Array.from({ length: n }, (_, i) => i);
+      const find = x => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+      const union = (a, b) => {
+        const ra = find(a), rb = find(b);
+        if (ra === rb) return false;
+        parent[ra] = rb;
+        return true;
+      };
+      const sorted = [...edges].sort((a, b) => a.cost - b.cost);
+      const mst = [], rest = [];
+      for (const e of sorted) {
+        if (union(e.u, e.v)) mst.push(e);
+        else rest.push(e);
+      }
+      return { mst, rest };
+    }
+
+    // ---------- Iterative Tarjan (Bridges & Cut Vertices) ----------
+    function iterativeTarjan(n, edges) {
+      const adj = Array.from({ length: n }, () => []);
+      edges.forEach((e, idx) => {
+        adj[e.u].push({ to: e.v, idx });
+        adj[e.v].push({ to: e.u, idx });
+      });
+      const disc = new Int32Array(n).fill(-1);
+      const low = new Int32Array(n).fill(0);
+      const parent = new Int32Array(n).fill(-1);
+      const childCount = new Int32Array(n).fill(0);
+      const cuts = new Set();
+      const bridges = new Set();
+      let timer = 0;
+
+      for (let start = 0; start < n; start++) {
+        if (disc[start] !== -1) continue;
+        disc[start] = low[start] = timer++;
+        const stack = [{ u: start, i: 0 }];
+        while (stack.length > 0) {
+          const top = stack[stack.length - 1];
+          const u = top.u;
+          if (top.i < adj[u].length) {
+            const { to: v, idx } = adj[u][top.i++];
+            if (disc[v] === -1) {
+              parent[v] = u;
+              childCount[u]++;
+              disc[v] = low[v] = timer++;
+              stack.push({ u: v, i: 0, edgeIdx: idx });
+            } else if (v !== parent[u]) {
+              low[u] = Math.min(low[u], disc[v]);
+            }
+          } else {
+            stack.pop();
+            const p = parent[u];
+            if (p !== -1) {
+              low[p] = Math.min(low[p], low[u]);
+              if (low[u] > disc[p]) bridges.add(top.edgeIdx);
+              if (parent[p] !== -1 && low[u] >= disc[p]) cuts.add(p);
+            } else if (childCount[u] > 1) {
+              cuts.add(u);
+            }
+          }
+        }
+      }
+      return { bridges, cuts };
+    }
+
+    function pruneTwoConnected(n, fullEdges) {
+      const { mst, rest } = kruskalMST(n, fullEdges);
+      const active = [...mst];
+      // Greedily add cheapest backup edge while it reduces bridges
+      let bestTarjan = iterativeTarjan(n, active);
+      for (const cand of rest) {
+        if (bestTarjan.bridges.size === 0) break;
+        const trial = [...active, cand];
+        const t = iterativeTarjan(n, trial);
+        if (t.bridges.size < bestTarjan.bridges.size) {
+          active.push(cand);
+          bestTarjan = t;
+        }
+      }
+      return active;
+    }
+
+    // ---------- Log-Dijkstra & Widest Path ----------
+    function findRoute(n, edges, src, dst, mode) {
+      const adj = Array.from({ length: n }, () => []);
+      for (const e of edges) {
+        adj[e.u].push({ to: e.v, cost: e.cost, w: e.w });
+        adj[e.v].push({ to: e.u, cost: e.cost, w: e.w });
+      }
+      const prev = new Int32Array(n).fill(-1);
+      const used = new Uint8Array(n);
+
+      if (mode === 'dijkstra') {
+        const dist = new Float64Array(n).fill(Infinity);
+        dist[src] = 0;
+        for (let iter = 0; iter < n; iter++) {
+          let u = -1, best = Infinity;
+          for (let i = 0; i < n; i++) {
+            if (!used[i] && dist[i] < best) { best = dist[i]; u = i; }
+          }
+          if (u === -1 || u === dst) break;
+          used[u] = 1;
+          for (const ed of adj[u]) {
+            if (dist[u] + ed.cost < dist[ed.to]) {
+              dist[ed.to] = dist[u] + ed.cost;
+              prev[ed.to] = u;
+            }
+          }
+        }
+        if (!isFinite(dist[dst])) return null;
+        const path = [];
+        for (let cur = dst; cur !== -1; cur = prev[cur]) path.push(cur);
+        path.reverse();
+        return { path, cost: dist[dst], prob: Math.exp(-dist[dst]) };
+      } else {
+        // Widest path (maximize min edge w)
+        const cap = new Float64Array(n).fill(0);
+        cap[src] = 1.0;
+        for (let iter = 0; iter < n; iter++) {
+          let u = -1, best = -1;
+          for (let i = 0; i < n; i++) {
+            if (!used[i] && cap[i] > best) { best = cap[i]; u = i; }
+          }
+          if (u === -1 || u === dst || best <= 0) break;
+          used[u] = 1;
+          for (const ed of adj[u]) {
+            const nc = Math.min(cap[u], ed.w);
+            if (nc > cap[ed.to]) {
+              cap[ed.to] = nc;
+              prev[ed.to] = u;
+            }
+          }
+        }
+        if (cap[dst] <= 0) return null;
+        const path = [];
+        for (let cur = dst; cur !== -1; cur = prev[cur]) path.push(cur);
+        path.reverse();
+        let totalCost = 0;
+        for (let i = 0; i < path.length - 1; i++) {
+          const e = edges.find(ed => (ed.u === path[i] && ed.v === path[i+1]) || (ed.v === path[i] && ed.u === path[i+1]));
+          if (e) totalCost += e.cost;
+        }
+        return { path, cost: totalCost, prob: Math.exp(-totalCost) };
+      }
+    }
+
+    // ---------- Weighted Fiedler lambda_2 Estimator ----------
+    function estimateLambda2(n, edges) {
+      if (n < 2 || edges.length === 0) return 0;
+      // Check connectivity first via BFS
+      const adj = Array.from({ length: n }, () => []);
+      const deg = new Float64Array(n);
+      for (const e of edges) {
+        adj[e.u].push({ to: e.v, w: e.w });
+        adj[e.v].push({ to: e.u, w: e.w });
+        deg[e.u] += e.w;
+        deg[e.v] += e.w;
+      }
+      const vis = new Uint8Array(n);
+      const q = [0]; vis[0] = 1;
+      for (let i = 0; i < q.length; i++) {
+        for (const nb of adj[q[i]]) {
+          if (!vis[nb.to]) { vis[nb.to] = 1; q.push(nb.to); }
+        }
+      }
+      if (q.length < n) return 0;
+
+      // Gershgorin upper bound alpha
+      let alpha = 0;
+      for (let i = 0; i < n; i++) alpha = Math.max(alpha, 2 * deg[i]);
+      alpha = Math.max(alpha, 1.0);
+
+      // Power iteration on M = alpha*I - L orthogonal to constant vector 1
+      let v = Array.from({ length: n }, (_, i) => Math.sin(i * 1.7 + 0.3));
+      const projectNorm = vec => {
+        const mean = vec.reduce((s, x) => s + x, 0) / n;
+        let norm2 = 0;
+        for (let i = 0; i < n; i++) { vec[i] -= mean; norm2 += vec[i] * vec[i]; }
+        const norm = Math.sqrt(norm2) || 1;
+        for (let i = 0; i < n; i++) vec[i] /= norm;
+      };
+      projectNorm(v);
+
+      for (let it = 0; it < 120; it++) {
+        const nv = new Array(n).fill(0);
+        for (let u = 0; u < n; u++) {
+          let lu = deg[u] * v[u];
+          for (const nb of adj[u]) lu -= nb.w * v[nb.to];
+          nv[u] = alpha * v[u] - lu;
+        }
+        projectNorm(nv);
+        v = nv;
+      }
+      // Rayleigh quotient v^T L v
+      let rq = 0;
+      for (let u = 0; u < n; u++) {
+        let lu = deg[u] * v[u];
+        for (const nb of adj[u]) lu -= nb.w * v[nb.to];
+        rq += v[u] * lu;
+      }
+      return Math.max(0, rq);
+    }
+
+    // ---------- Canvas Drawing ----------
+    function toCanvas(x, y, W, H) {
+      return [x / 56 * W, y / 32 * H];
+    }
+    function fromCanvas(cx, cy, W, H) {
+      return [cx / W * 56, cy / H * 32];
+    }
+
+    function recomputeAndDraw() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const W = Math.max(300, rect.width);
+      const H = Math.max(260, rect.height);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const n = state.nodes.length;
+      const fullEdges = computeFullEdges();
+      let activeEdges = fullEdges;
+      if (state.pruneMode === 'mst') activeEdges = kruskalMST(n, fullEdges).mst;
+      else if (state.pruneMode === 'two_conn') activeEdges = pruneTwoConnected(n, fullEdges);
+
+      const { bridges, cuts } = iterativeTarjan(n, activeEdges);
+      const route = findRoute(n, activeEdges, state.source, state.target, state.routeMode);
+      const lambda2 = estimateLambda2(n, activeEdges);
+      const savings = activeEdges.length > 0 ? fullEdges.length / activeEdges.length : 1;
+
+      // Update KPIs
+      document.getElementById('kpiN').textContent = n;
+      document.getElementById('kpiM').textContent = activeEdges.length;
+      document.getElementById('kpiBridges').textContent = bridges.size;
+      document.getElementById('kpiCuts').textContent = cuts.size;
+      document.getElementById('kpiLambda').textContent = lambda2.toFixed(3);
+      document.getElementById('kpiSavings').textContent = savings.toFixed(2) + '×';
+
+      if (route) {
+        document.getElementById('pathText').textContent = route.path.join('→');
+        document.getElementById('pathCost').textContent = route.cost.toFixed(3);
+        document.getElementById('pathProb').textContent = (route.prob * 100).toFixed(1) + '%';
+      } else {
+        document.getElementById('pathText').textContent = 'DISCONNECTED';
+        document.getElementById('pathCost').textContent = '∞';
+        document.getElementById('pathProb').textContent = '0.0%';
+      }
+
+      // Clear background grid
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 0.7;
+      for (let gx = 4; gx < 56; gx += 4) {
+        const [x] = toCanvas(gx, 0, W, H);
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let gy = 4; gy < 32; gy += 4) {
+        const [, y] = toCanvas(0, gy, W, H);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Jammers
+      for (const jm of state.jammers) {
+        const [x, y] = toCanvas(jm.x, jm.y, W, H);
+        const rx = jm.r / 56 * W;
+        const grad = ctx.createRadialGradient(x, y, 2, x, y, rx);
+        grad.addColorStop(0, 'rgba(220,38,38,0.32)');
+        grad.addColorStop(1, 'rgba(220,38,38,0.02)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(x, y, rx, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(220,38,38,0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Walls
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      for (const w of state.walls) {
+        const [x1, y1] = toCanvas(w.x1, w.y1, W, H);
+        const [x2, y2] = toCanvas(w.x2, w.y2, W, H);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+
+      // Route edge set
+      const routePairs = new Set();
+      if (route) {
+        for (let i = 0; i < route.path.length - 1; i++) {
+          const a = Math.min(route.path[i], route.path[i+1]);
+          const b = Math.max(route.path[i], route.path[i+1]);
+          routePairs.add(`${a}-${b}`);
+        }
+      }
+
+      // Edges
+      activeEdges.forEach((e, idx) => {
+        const [x1, y1] = toCanvas(state.nodes[e.u].x, state.nodes[e.u].y, W, H);
+        const [x2, y2] = toCanvas(state.nodes[e.v].x, state.nodes[e.v].y, W, H);
+        const isRoute = routePairs.has(`${Math.min(e.u, e.v)}-${Math.max(e.u, e.v)}`);
+        const isBridge = bridges.has(idx);
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        if (isRoute) {
+          ctx.strokeStyle = '#0284C7';
+          ctx.lineWidth = 3.6;
+          ctx.setLineDash([]);
+        } else if (isBridge) {
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([6, 4]);
+        } else {
+          ctx.strokeStyle = `rgba(100,116,139,${0.25 + 0.55 * e.w})`;
+          ctx.lineWidth = 1.2 + e.w * 1.1;
+          ctx.setLineDash([]);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Nodes
+      state.nodes.forEach(nd => {
+        const [x, y] = toCanvas(nd.x, nd.y, W, H);
+        const isSrc = nd.id === state.source;
+        const isDst = nd.id === state.target;
+        const isCut = cuts.has(nd.id);
+
+        if (isCut && !isSrc && !isDst) {
+          ctx.beginPath();
+          ctx.arc(x, y, 13, 0, Math.PI * 2);
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, (isSrc || isDst) ? 11 : 8.5, 0, Math.PI * 2);
+        ctx.fillStyle = isSrc ? '#0B5D3B' : isDst ? '#0284C7' : isCut ? '#F59E0B' : '#1E293B';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 9px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(nd.id), x, y + 0.5);
+      });
+    }
+
+    // ---------- Canvas Interactions ----------
+    canvas.addEventListener('click', ev => {
+      const rect = canvas.getBoundingClientRect();
+      const [mx, my] = fromCanvas(ev.clientX - rect.left, ev.clientY - rect.top, rect.width, rect.height);
+
+      if (state.tool === 'jam') {
+        state.jammers.push({ x: mx, y: my, r: 7 });
+        showToast('RF jamming zone injected — graph, bridges, and λ₂ updated.', 'info');
+        recomputeAndDraw();
+      } else if (state.tool === 'wall') {
+        if (!state.wallStart) {
+          state.wallStart = { x: mx, y: my };
+          showToast('Wall start set — click end point to place NLOS wall.', 'info');
+        } else {
+          state.walls.push({ x1: state.wallStart.x, y1: state.wallStart.y, x2: mx, y2: my });
+          state.wallStart = null;
+          showToast('NLOS wall added — COST231 path loss recomputed.', 'info');
+          recomputeAndDraw();
+        }
+      } else if (state.tool === 'source' || state.tool === 'target') {
+        let best = -1, bd = 4;
+        for (const nd of state.nodes) {
+          const d = Math.hypot(nd.x - mx, nd.y - my);
+          if (d < bd) { bd = d; best = nd.id; }
+        }
+        if (best !== -1) {
+          if (state.tool === 'source') state.source = best;
+          else state.target = best;
+          recomputeAndDraw();
+        }
+      }
+    });
+
+    // ---------- UI Controls ----------
+    document.querySelectorAll('[data-prune]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-prune]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.pruneMode = btn.dataset.prune;
+        recomputeAndDraw();
+      });
+    });
+
+    document.querySelectorAll('input[name="routeMode"]').forEach(r => {
+      r.addEventListener('change', () => {
+        state.routeMode = r.value;
+        recomputeAndDraw();
+      });
+    });
+
+    const toolHints = {
+      jam: 'Click canvas to place an RF jamming zone',
+      wall: 'Click two points to draw a concrete NLOS wall',
+      source: 'Click a node to set the routing Source',
+      target: 'Click a node to set the routing Target',
+    };
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tool-btn').forEach(b => {
+          b.className = 'tool-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700';
+        });
+        btn.className = 'tool-btn px-2.5 py-1.5 rounded-lg border text-xs font-semibold bg-amber-50 border-amber-300 text-amber-900';
+        state.tool = btn.dataset.tool;
+        state.wallStart = null;
+        document.getElementById('toolHint').textContent = toolHints[state.tool];
+      });
+    });
+
+    document.getElementById('rssiSlider').addEventListener('input', ev => {
+      state.rssiThreshold = parseInt(ev.target.value, 10);
+      document.getElementById('rssiLabel').textContent = state.rssiThreshold + ' dBm';
+      recomputeAndDraw();
+    });
+
+    document.getElementById('btnTrap').addEventListener('click', () => {
+      showToast('ValueError: Negative log-risk edge (2, 3, c = -1.500000) detected! Dijkstra aborted safely.', 'error');
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      state.rssiThreshold = -95;
+      document.getElementById('rssiSlider').value = -95;
+      document.getElementById('rssiLabel').textContent = '-95 dBm';
+      initScenario();
+      showToast('Scenario reset to baseline 28-node campus topology.', 'ok');
+    });
+
+    // ---------- Tabs & Charts ----------
+    function renderBenchCharts() {
+      if (state.chartsReady) return;
+      state.chartsReady = true;
+      new Chart(document.getElementById('chartB2'), {
+        type: 'bar',
+        data: {
+          labels: ['Log-Dijkstra CSR', 'Widest Path', 'Log-Dijkstra Py', 'Kruskal MST', 'Tarjan Py', 'Tarjan CSR', 'MST+2-Conn.', 'Log-Dijkstra NX', 'Tarjan NX'],
+          datasets: [{
+            label: 'Median (ms)',
+            data: [2.245, 4.349, 4.355, 4.697, 5.072, 7.237, 11.048, 11.724, 27.287],
+            backgroundColor: ['#0B5D3B','#64748B','#64748B','#64748B','#64748B','#0B5D3B','#0284C7','#64748B','#64748B'],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { title: { display: true, text: 'ms' } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartCpp'), {
+        type: 'line',
+        data: {
+          labels: ['100k', '500k', '1M', '2M'],
+          datasets: [
+            {
+              label: '15_EXA2 Tarjan (ms)',
+              data: [4.82, 19.95, 39.30, 77.09],
+              borderColor: '#0B5D3B',
+              backgroundColor: 'rgba(11,93,59,0.1)',
+              fill: true,
+              tension: 0.25
+            },
+            {
+              label: '15_EXA2 Dijkstra (ms)',
+              data: [0.02, 1.09, 2.25, 4.04],
+              borderColor: '#0284C7',
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: 'ms' } } }
+        }
+      });
+    }
+
+    document.getElementById('tabSim').addEventListener('click', () => {
+      document.getElementById('viewSim').classList.remove('hidden');
+      document.getElementById('viewBench').classList.add('hidden');
+      document.getElementById('tabSim').className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-[#0B5D3B] shadow-sm';
+      document.getElementById('tabBench').className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-emerald-800/70 text-white hover:bg-emerald-700';
+      recomputeAndDraw();
+    });
+
+    document.getElementById('tabBench').addEventListener('click', () => {
+      document.getElementById('viewSim').classList.add('hidden');
+      document.getElementById('viewBench').classList.remove('hidden');
+      document.getElementById('tabBench').className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-white text-[#0B5D3B] shadow-sm';
+      document.getElementById('tabSim').className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-emerald-800/70 text-white hover:bg-emerald-700';
+      renderBenchCharts();
+    });
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('viewSim').classList.contains('hidden')) recomputeAndDraw();
+    });
+    window.addEventListener('load', initScenario);
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "senaryolar": [
+    {
+      "dugum_sayisi": 100000,
+      "kenar_sayisi": 500000,
+      "csr_indptr_bayt": 400004,
+      "csr_indices_bayt": 4000000,
+      "csr_weights_bayt": 8000000,
+      "tarjan_yardimci_bayt": 1300000,
+      "toplam_csr_gb": 0.012759122997522354,
+      "yogun_matris_gb": 74.50580596923828,
+      "tasarruf_kati": 5839.414353455663
+    },
+    {
+      "dugum_sayisi": 500000,
+      "kenar_sayisi": 2500000,
+      "csr_indptr_bayt": 2000004,
+      "csr_indices_bayt": 20000000,
+      "csr_weights_bayt": 40000000,
+      "tarjan_yardimci_bayt": 6500000,
+      "toplam_csr_gb": 0.06379560008645058,
+      "yogun_matris_gb": 1862.645149230957,
+      "tasarruf_kati": 29197.07858703191
+    },
+    {
+      "dugum_sayisi": 1000000,
+      "kenar_sayisi": 5000000,
+      "csr_indptr_bayt": 4000004,
+      "csr_indices_bayt": 40000000,
+      "csr_weights_bayt": 80000000,
+      "tarjan_yardimci_bayt": 13000000,
+      "toplam_csr_gb": 0.12759119644761086,
+      "yogun_matris_gb": 7450.580596923828,
+      "tasarruf_kati": 58394.15887900266
+    },
+    {
+      "dugum_sayisi": 2000000,
+      "kenar_sayisi": 10000000,
+      "csr_indptr_bayt": 8000004,
+      "csr_indices_bayt": 80000000,
+      "csr_weights_bayt": 160000000,
+      "tarjan_yardimci_bayt": 26000000,
+      "toplam_csr_gb": 0.2551823891699314,
+      "yogun_matris_gb": 29802.322387695312,
+      "tasarruf_kati": 116788.31946294424
+    }
+  ]
+}

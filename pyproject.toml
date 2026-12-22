@@ -1,22 +1,21 @@
-[build-system]
-requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.build_meta"
-
 [project]
-name = "wireless-resilience-p13"
+name = "blm602-projeler"
 version = "0.1.0"
-description = "BLM602 P13 wireless network connectivity resilience algorithms"
-readme = "README.md"
-requires-python = ">=3.10"
-license = { text = "MIT" }
-dependencies = ["numpy>=1.24"]
-
-[project.optional-dependencies]
-dev = ["pytest>=7.4"]
-
-[tool.setuptools.packages.find]
-where = ["src"]
+description = "BLM602 Çizge Teorisi ve Algoritmaları dönem projesi paket üretim altyapısı"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scipy",
+    "networkx",
+    "numba",
+    "pyyaml",
+    "matplotlib",
+    "jupyter",
+    "nbconvert",
+    "ipykernel",
+    "pytest",
+]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
+pythonpath = ["."]
+testpaths = ["projeler"]

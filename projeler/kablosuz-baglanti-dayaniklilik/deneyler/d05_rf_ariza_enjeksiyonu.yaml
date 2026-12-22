@@ -1,0 +1,30 @@
+deney_adi: d05_rf_ariza_enjeksiyonu
+aciklama: Duvar NLOS sıçraması ve bölgesel RF karıştırma altında köprü/kesme ve yol kırılımı
+tekrar: 2
+isinma: 0
+algoritmalar:
+  - tarjan_kopru_kesme_csr
+  - dijkstra_guvenilir_csr
+  - kruskal_mka
+  - mka_iki_bagli_budama
+senaryolar:
+  - ad: b1_temiz
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 42
+    ariza: yok
+  - ad: b1_duvar_nlos
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 42
+    ariza: duvar_nlos
+  - ad: b1_jamming
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 42
+    ariza: jamming
+  - ad: b2_duvar_nlos
+    tur: b2
+    dugum_sayisi: 500
+    tohum: 42
+    ariza: duvar_nlos

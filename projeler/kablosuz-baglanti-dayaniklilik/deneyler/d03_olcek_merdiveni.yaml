@@ -1,0 +1,26 @@
+deney_adi: d03_olcek_merdiveni
+aciklama: B0-B3 ölçek merdiveninde saf Python, CSR ve kütüphane süre/bellek kıyası
+tekrar: 3
+isinma: 1
+algoritmalar:
+  - tarjan_kopru_kesme
+  - tarjan_kopru_kesme_csr
+  - tarjan_kopru_kesme_nx
+  - dijkstra_guvenilir
+  - dijkstra_guvenilir_csr
+  - dijkstra_guvenilir_nx
+senaryolar:
+  - ad: b0_10
+    tur: b0
+  - ad: b1_60
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 7
+  - ad: b2_500
+    tur: b2
+    dugum_sayisi: 500
+    tohum: 7
+  - ad: b3_2500
+    tur: b3
+    dugum_sayisi: 2500
+    tohum: 7

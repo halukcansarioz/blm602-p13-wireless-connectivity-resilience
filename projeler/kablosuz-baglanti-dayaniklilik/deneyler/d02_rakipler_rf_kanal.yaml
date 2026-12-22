@@ -1,0 +1,25 @@
+deney_adi: d02_rakipler_rf_kanal
+aciklama: COST231 bina içi (B1) ve kampüs (B2) ölçeğinde Log-Dijkstra vs En Geniş Yol ve MKA vs 2-bağlı budama
+tekrar: 3
+isinma: 1
+algoritmalar:
+  - dijkstra_guvenilir
+  - dijkstra_guvenilir_csr
+  - dijkstra_guvenilir_nx
+  - en_genis_yol
+  - kruskal_mka
+  - mka_iki_bagli_budama
+  - tarjan_kopru_kesme
+  - tarjan_kopru_kesme_csr
+  - tarjan_kopru_kesme_nx
+senaryolar:
+  - ad: b0_el_izi
+    tur: b0
+  - ad: b1_bina_60
+    tur: b1
+    dugum_sayisi: 60
+    tohum: 42
+  - ad: b2_kampus_500
+    tur: b2
+    dugum_sayisi: 500
+    tohum: 42

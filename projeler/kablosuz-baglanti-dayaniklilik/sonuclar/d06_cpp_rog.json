@@ -1,0 +1,55 @@
+{
+  "host": "01_ROG_UBUNTU",
+  "arch": "x86_64 Ultra 9 275HX 24T, 62 GiB RAM",
+  "compiler": "g++ -std=c++20 -O3",
+  "olcumler": [
+    {
+      "n": 500,
+      "m_undirected": 2500,
+      "build_ms": 0.052861,
+      "tarjan_ms": 0.014534,
+      "dijkstra_ms": 0.001757,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.906707,
+      "csr_bytes": 62004,
+      "peak_rss_kb": 3976
+    },
+    {
+      "n": 2500,
+      "m_undirected": 12500,
+      "build_ms": 0.300207,
+      "tarjan_ms": 0.076109,
+      "dijkstra_ms": 0.006,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.747309,
+      "csr_bytes": 310004,
+      "peak_rss_kb": 4248
+    },
+    {
+      "n": 50000,
+      "m_undirected": 250000,
+      "build_ms": 6.51066,
+      "tarjan_ms": 1.61072,
+      "dijkstra_ms": 0.016809,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 1.02897,
+      "csr_bytes": 6200004,
+      "peak_rss_kb": 13972
+    },
+    {
+      "n": 200000,
+      "m_undirected": 1000000,
+      "build_ms": 24.8498,
+      "tarjan_ms": 7.37268,
+      "dijkstra_ms": 0.052134,
+      "bridges": 0,
+      "cuts": 0,
+      "dijkstra_cost": 0.768189,
+      "csr_bytes": 24800004,
+      "peak_rss_kb": 45028
+    }
+  ]
+}

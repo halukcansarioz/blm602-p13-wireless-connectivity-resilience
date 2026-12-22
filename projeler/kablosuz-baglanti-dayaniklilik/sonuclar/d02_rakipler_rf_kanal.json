@@ -1,0 +1,1545 @@
+{
+  "deney_adi": "d02_rakipler_rf_kanal",
+  "aciklama": "COST231 bina içi (B1) ve kampüs (B2) ölçeğinde Log-Dijkstra vs En Geniş Yol ve MKA vs 2-bağlı budama",
+  "yaml_dosyasi": "d02_rakipler_rf_kanal.yaml",
+  "zaman_damgasi_utc": "2026-12-21T05:04:19.516132+00:00",
+  "ortam": {
+    "python": "3.13.17",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7",
+    "numba": "0.68.1"
+  },
+  "tahmin": {
+    "deney_adi": "d02_rakipler_rf_kanal",
+    "tahmin": "2-bagli budama kopruyü kapatir",
+    "gerekce": "MKA %100 kopru uretirken 2-bagli yedekleme kopruyü sifira yaklastirir.",
+    "zaman_damgasi_utc": "2026-12-21T05:04:18.211727+00:00"
+  },
+  "satirlar": [
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "dijkstra_guvenilir",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.02579999272711575,
+        "medyan_ms": 0.028000009479001164,
+        "maks_ms": 0.0769999751355499,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 15722441,
+        "tepe_bellek_mb": 14.994088172912598
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1063954,
+        "taktik_fayda": 0.34508862875520835,
+        "atamalar": {},
+        "yol": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9
+        ],
+        "iz_uzunlugu": 10,
+        "sayaclar": {
+          "kenar_gevsetme": 9,
+          "yigina_ekleme": 10,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.063954,
+          "carpimsal_guvenilirlik": 0.34508862875520835
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "dijkstra_guvenilir_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.030800001695752144,
+        "medyan_ms": 0.042400002712383866,
+        "maks_ms": 0.14829999417997897,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1160,
+        "tepe_bellek_mb": 0.00110626220703125
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1063954,
+        "taktik_fayda": 0.34508862875520835,
+        "atamalar": {},
+        "yol": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 9,
+          "yigina_ekleme": 10,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.063954,
+          "carpimsal_guvenilirlik": 0.34508862875520835
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "dijkstra_guvenilir_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.07780001033097506,
+        "medyan_ms": 0.07919999188743532,
+        "maks_ms": 0.08480000542476773,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 9408,
+        "tepe_bellek_mb": 0.00897216796875
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1063954,
+        "taktik_fayda": 0.34508862875520835,
+        "atamalar": {},
+        "yol": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.063954,
+          "carpimsal_guvenilirlik": 0.34508862875520835
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "en_genis_yol",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.02090001362375915,
+        "medyan_ms": 0.022299995180219412,
+        "maks_ms": 0.025599991204217076,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 2544,
+        "tepe_bellek_mb": 0.0024261474609375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "en_genis_yol",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 478036,
+        "taktik_fayda": 0.62,
+        "atamalar": {},
+        "yol": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 9,
+          "yigina_ekleme": 10,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "darbogaz_guvenilirlik": 0.62,
+          "carpimsal_guvenilirlik": 0.34508931912
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "kruskal_mka",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.019799976143985987,
+        "medyan_ms": 0.020500010577961802,
+        "maks_ms": 0.022899999748915434,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1024,
+        "tepe_bellek_mb": 0.0009765625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "kruskal_mka",
+        "katman": "ogretim",
+        "toplam_akis": 9,
+        "toplam_maliyet": 1493973,
+        "taktik_fayda": -1.493973,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 14,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "mka_kenar": 9,
+          "kalan_kopru_tahmini": 9,
+          "orijinal_kenar": 14,
+          "mesaj_tasarruf_orani": 1.5555555555555556,
+          "toplam_risk": 1.493973
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "mka_iki_bagli_budama",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.0363999861292541,
+        "medyan_ms": 0.03779999678954482,
+        "maks_ms": 0.04110002191737294,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 4304,
+        "tepe_bellek_mb": 0.0041046142578125
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "mka_iki_bagli_budama",
+        "katman": "ogretim",
+        "toplam_akis": 12,
+        "toplam_maliyet": 2007202,
+        "taktik_fayda": -2.007202,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 3,
+          "yigina_ekleme": 14,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 3
+        },
+        "ek": {
+          "mka_kenar": 9,
+          "yedek_kenar": 3,
+          "budanmis_kenar": 12,
+          "orijinal_kenar": 14,
+          "kalan_kopru_tahmini": 1,
+          "mesaj_tasarruf_orani": 1.1666666666666667,
+          "toplam_risk": 2.007202
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "tarjan_kopru_kesme",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.023500004317611456,
+        "medyan_ms": 0.025200017262250185,
+        "maks_ms": 0.04709998029284179,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1648,
+        "tepe_bellek_mb": 0.0015716552734375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 3,
+        "taktik_fayda": -1.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 1,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 10,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 1,
+          "kopruler": [
+            [
+              3,
+              4
+            ]
+          ],
+          "kesme_sayisi": 3,
+          "kesme_dugumleri": [
+            3,
+            4,
+            7
+          ]
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "tarjan_kopru_kesme_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.0425000034738332,
+        "medyan_ms": 0.04320000880397856,
+        "maks_ms": 0.05080000846646726,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1610,
+        "tepe_bellek_mb": 0.0015354156494140625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 1,
+        "toplam_maliyet": 3,
+        "taktik_fayda": -1.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 10,
+          "bayat_kayit": 0,
+          "acilan_dugum": 10,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 1,
+          "kopruler": [
+            [
+              3,
+              4
+            ]
+          ],
+          "kesme_sayisi": 3,
+          "kesme_dugumleri": [
+            3,
+            4,
+            7
+          ]
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b0_el_izi",
+      "dugum_sayisi": 10,
+      "kenar_sayisi": 28,
+      "algoritma": "tarjan_kopru_kesme_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.15460001304745674,
+        "medyan_ms": 0.15999999595806003,
+        "maks_ms": 0.1878999755717814,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 23000,
+        "tepe_bellek_mb": 0.02193450927734375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 604,
+        "artik_ag_csr_bayt": 1892,
+        "yardimci_dizi_bayt": 250,
+        "toplam_muhendislik_bayt": 2142
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 3,
+        "taktik_fayda": -1.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 1,
+          "kopruler": [
+            [
+              3,
+              4
+            ]
+          ],
+          "kesme_sayisi": 3,
+          "kesme_dugumleri": [
+            3,
+            4,
+            7
+          ]
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B0",
+        "aciklama": "10 düğümlü köprülü RF el izi çizgesi"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "dijkstra_guvenilir",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.3555000002961606,
+        "medyan_ms": 0.37990001146681607,
+        "maks_ms": 0.46439998550340533,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 32464,
+        "tepe_bellek_mb": 0.0309600830078125
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1924618,
+        "taktik_fayda": 0.1459314920400888,
+        "atamalar": {},
+        "yol": [
+          0,
+          20,
+          41,
+          45,
+          3,
+          19,
+          57,
+          26,
+          35,
+          4,
+          59
+        ],
+        "iz_uzunlugu": 30,
+        "sayaclar": {
+          "kenar_gevsetme": 218,
+          "yigina_ekleme": 219,
+          "bayat_kayit": 96,
+          "acilan_dugum": 59,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.9246180000000002,
+          "carpimsal_guvenilirlik": 0.1459314920400888
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "dijkstra_guvenilir_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.3304000128991902,
+        "medyan_ms": 0.3373999788891524,
+        "maks_ms": 0.3378000110387802,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 4936,
+        "tepe_bellek_mb": 0.00470733642578125
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1924618,
+        "taktik_fayda": 0.14593149204008882,
+        "atamalar": {},
+        "yol": [
+          0,
+          20,
+          41,
+          45,
+          3,
+          19,
+          57,
+          26,
+          35,
+          4,
+          59
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 218,
+          "yigina_ekleme": 219,
+          "bayat_kayit": 96,
+          "acilan_dugum": 59,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.924618,
+          "carpimsal_guvenilirlik": 0.14593149204008882
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "dijkstra_guvenilir_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.9052999957930297,
+        "medyan_ms": 0.9244999964721501,
+        "maks_ms": 0.9301999816671014,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 137872,
+        "tepe_bellek_mb": 0.1314849853515625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1924618,
+        "taktik_fayda": 0.1459314920400888,
+        "atamalar": {},
+        "yol": [
+          0,
+          20,
+          41,
+          45,
+          3,
+          19,
+          57,
+          26,
+          35,
+          4,
+          59
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.9246180000000002,
+          "carpimsal_guvenilirlik": 0.1459314920400888
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "en_genis_yol",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.3158000181429088,
+        "medyan_ms": 0.3175000019837171,
+        "maks_ms": 0.325299974065274,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 66144,
+        "tepe_bellek_mb": 0.063079833984375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "en_genis_yol",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1122781,
+        "taktik_fayda": 0.32537383201831727,
+        "atamalar": {},
+        "yol": [
+          0,
+          20,
+          6,
+          29,
+          1,
+          21,
+          50,
+          35,
+          59
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 166,
+          "yigina_ekleme": 167,
+          "bayat_kayit": 46,
+          "acilan_dugum": 60,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "darbogaz_guvenilirlik": 0.32537383201831727,
+          "carpimsal_guvenilirlik": 0.10202283807444522
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "kruskal_mka",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.2935999946203083,
+        "medyan_ms": 0.29409999842755497,
+        "maks_ms": 0.3001999866683036,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 20408,
+        "tepe_bellek_mb": 0.01946258544921875
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "kruskal_mka",
+        "katman": "ogretim",
+        "toplam_akis": 59,
+        "toplam_maliyet": 6192549,
+        "taktik_fayda": -6.192549,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 400,
+          "bayat_kayit": 0,
+          "acilan_dugum": 60,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "mka_kenar": 59,
+          "kalan_kopru_tahmini": 59,
+          "orijinal_kenar": 400,
+          "mesaj_tasarruf_orani": 6.779661016949152,
+          "toplam_risk": 6.192549
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "mka_iki_bagli_budama",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.6787000165786594,
+        "medyan_ms": 0.6830999918747693,
+        "maks_ms": 0.69039998925291,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 35904,
+        "tepe_bellek_mb": 0.03424072265625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "mka_iki_bagli_budama",
+        "katman": "ogretim",
+        "toplam_akis": 98,
+        "toplam_maliyet": 16998570,
+        "taktik_fayda": -16.99857,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 39,
+          "yigina_ekleme": 400,
+          "bayat_kayit": 0,
+          "acilan_dugum": 60,
+          "artirici_yol_sayisi": 39
+        },
+        "ek": {
+          "mka_kenar": 59,
+          "yedek_kenar": 39,
+          "budanmis_kenar": 98,
+          "orijinal_kenar": 400,
+          "kalan_kopru_tahmini": 0,
+          "mesaj_tasarruf_orani": 4.081632653061225,
+          "toplam_risk": 16.99857
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "tarjan_kopru_kesme",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.3559000033419579,
+        "medyan_ms": 0.35609997576102614,
+        "maks_ms": 0.371300004189834,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 28584,
+        "tepe_bellek_mb": 0.02725982666015625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme",
+        "katman": "ogretim",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 60,
+          "bayat_kayit": 0,
+          "acilan_dugum": 60,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "tarjan_kopru_kesme_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 0.5585000035353005,
+        "medyan_ms": 0.5671999824699014,
+        "maks_ms": 0.5940999835729599,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 2532,
+        "tepe_bellek_mb": 0.002414703369140625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 60,
+          "bayat_kayit": 0,
+          "acilan_dugum": 60,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b1_bina_60",
+      "dugum_sayisi": 60,
+      "kenar_sayisi": 800,
+      "algoritma": "tarjan_kopru_kesme_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 1.9644999993033707,
+        "medyan_ms": 2.01349999406375,
+        "maks_ms": 2.0948000019416213,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 305088,
+        "tepe_bellek_mb": 0.29095458984375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 16244,
+        "artik_ag_csr_bayt": 53044,
+        "yardimci_dizi_bayt": 1500,
+        "toplam_muhendislik_bayt": 54544
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B1",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "dijkstra_guvenilir",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 4.305999987991527,
+        "medyan_ms": 4.355299985036254,
+        "maks_ms": 4.460500000277534,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1122544,
+        "tepe_bellek_mb": 1.0705413818359375
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1785915,
+        "taktik_fayda": 0.16764359690989908,
+        "atamalar": {},
+        "yol": [
+          0,
+          356,
+          30,
+          63,
+          330,
+          158,
+          379,
+          317,
+          3,
+          80,
+          465,
+          91,
+          432,
+          386,
+          179,
+          117,
+          155,
+          185,
+          390,
+          246,
+          488,
+          16,
+          499
+        ],
+        "iz_uzunlugu": 30,
+        "sayaclar": {
+          "kenar_gevsetme": 1410,
+          "yigina_ekleme": 1411,
+          "bayat_kayit": 389,
+          "acilan_dugum": 230,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.7859149999999997,
+          "carpimsal_guvenilirlik": 0.16764359690989908
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "dijkstra_guvenilir_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 2.1797999797854573,
+        "medyan_ms": 2.2449000098276883,
+        "maks_ms": 2.276700019137934,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 52448,
+        "tepe_bellek_mb": 0.050018310546875
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1785915,
+        "taktik_fayda": 0.16764359690989902,
+        "atamalar": {},
+        "yol": [
+          0,
+          356,
+          30,
+          63,
+          330,
+          158,
+          379,
+          317,
+          3,
+          80,
+          465,
+          91,
+          432,
+          386,
+          179,
+          117,
+          155,
+          185,
+          390,
+          246,
+          488,
+          16,
+          499
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 1410,
+          "yigina_ekleme": 1411,
+          "bayat_kayit": 389,
+          "acilan_dugum": 230,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.785915,
+          "carpimsal_guvenilirlik": 0.16764359690989902
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "dijkstra_guvenilir_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 11.55799999833107,
+        "medyan_ms": 11.723600007826462,
+        "maks_ms": 11.764499999117106,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1870664,
+        "tepe_bellek_mb": 1.7840042114257812
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "dijkstra_guvenilir_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 1,
+        "toplam_maliyet": 1785915,
+        "taktik_fayda": 0.16764359690989908,
+        "atamalar": {},
+        "yol": [
+          0,
+          356,
+          30,
+          63,
+          330,
+          158,
+          379,
+          317,
+          3,
+          80,
+          465,
+          91,
+          432,
+          386,
+          179,
+          117,
+          155,
+          185,
+          390,
+          246,
+          488,
+          16,
+          499
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "yol_risk_maliyeti": 1.7859149999999997,
+          "carpimsal_guvenilirlik": 0.16764359690989908
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "en_genis_yol",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 4.220699978759512,
+        "medyan_ms": 4.349399998318404,
+        "maks_ms": 4.837099986616522,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1609384,
+        "tepe_bellek_mb": 1.5348281860351562
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "en_genis_yol",
+        "katman": "ogretim",
+        "toplam_akis": 1,
+        "toplam_maliyet": 274325,
+        "taktik_fayda": 0.7600848702428157,
+        "atamalar": {},
+        "yol": [
+          0,
+          356,
+          30,
+          63,
+          330,
+          490,
+          77,
+          335,
+          359,
+          57,
+          259,
+          343,
+          233,
+          246,
+          16,
+          499
+        ],
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 1184,
+          "yigina_ekleme": 1185,
+          "bayat_kayit": 44,
+          "acilan_dugum": 207,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "darbogaz_guvenilirlik": 0.7600848702428157,
+          "carpimsal_guvenilirlik": 0.0816972678305841
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "kruskal_mka",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 4.654299991670996,
+        "medyan_ms": 4.697099997429177,
+        "maks_ms": 4.759599978569895,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 994216,
+        "tepe_bellek_mb": 0.9481582641601562
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "kruskal_mka",
+        "katman": "ogretim",
+        "toplam_akis": 499,
+        "toplam_maliyet": 31168027,
+        "taktik_fayda": -31.168027,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 5358,
+          "bayat_kayit": 0,
+          "acilan_dugum": 500,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "mka_kenar": 499,
+          "kalan_kopru_tahmini": 499,
+          "orijinal_kenar": 5358,
+          "mesaj_tasarruf_orani": 10.7374749498998,
+          "toplam_risk": 31.168027
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "mka_iki_bagli_budama",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 10.781399992993101,
+        "medyan_ms": 11.04829998803325,
+        "maks_ms": 11.51209999807179,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1134340,
+        "tepe_bellek_mb": 1.0817909240722656
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "mka_iki_bagli_budama",
+        "katman": "ogretim",
+        "toplam_akis": 814,
+        "toplam_maliyet": 79852309,
+        "taktik_fayda": -79.852309,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 315,
+          "yigina_ekleme": 5358,
+          "bayat_kayit": 0,
+          "acilan_dugum": 500,
+          "artirici_yol_sayisi": 315
+        },
+        "ek": {
+          "mka_kenar": 499,
+          "yedek_kenar": 315,
+          "budanmis_kenar": 814,
+          "orijinal_kenar": 5358,
+          "kalan_kopru_tahmini": 0,
+          "mesaj_tasarruf_orani": 6.582309582309582,
+          "toplam_risk": 79.852309
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "tarjan_kopru_kesme",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 4.983399994671345,
+        "medyan_ms": 5.072400002973154,
+        "maks_ms": 5.684300005668774,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 1091928,
+        "tepe_bellek_mb": 1.0413436889648438
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme",
+        "katman": "ogretim",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 500,
+          "bayat_kayit": 0,
+          "acilan_dugum": 500,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "tarjan_kopru_kesme_csr",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 7.176800019806251,
+        "medyan_ms": 7.237499987240881,
+        "maks_ms": 7.40810000570491,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 20276,
+        "tepe_bellek_mb": 0.019336700439453125
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_csr",
+        "katman": "muhendislik_csr",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 500,
+          "bayat_kayit": 0,
+          "acilan_dugum": 500,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    },
+    {
+      "senaryo": "b2_kampus_500",
+      "dugum_sayisi": 500,
+      "kenar_sayisi": 10716,
+      "algoritma": "tarjan_kopru_kesme_nx",
+      "durum": "tamam",
+      "hata": null,
+      "olcum": {
+        "en_iyi_ms": 26.182400004472584,
+        "medyan_ms": 27.287200005957857,
+        "maks_ms": 27.689300011843443,
+        "tekrar": 3,
+        "tepe_bellek_bayt": 4264192,
+        "tepe_bellek_mb": 4.066650390625
+      },
+      "bellek_hesabi": {
+        "csr_girdi_bayt": 216324,
+        "artik_ag_csr_bayt": 709260,
+        "yardimci_dizi_bayt": 12500,
+        "toplam_muhendislik_bayt": 721760
+      },
+      "sonuc": {
+        "algoritma": "tarjan_kopru_kesme_nx",
+        "katman": "kutuphane",
+        "toplam_akis": 0,
+        "toplam_maliyet": 0,
+        "taktik_fayda": -0.0,
+        "atamalar": {},
+        "yol": null,
+        "iz_uzunlugu": 0,
+        "sayaclar": {
+          "kenar_gevsetme": 0,
+          "yigina_ekleme": 0,
+          "bayat_kayit": 0,
+          "acilan_dugum": 0,
+          "artirici_yol_sayisi": 0
+        },
+        "ek": {
+          "kopru_sayisi": 0,
+          "kopruler": [],
+          "kesme_sayisi": 0,
+          "kesme_dugumleri": []
+        }
+      },
+      "senaryo_meta": {
+        "olcek": "B2",
+        "tohum": 42,
+        "ariza": "yok"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+deney_adi: d01_varsayim_kirma
+aciklama: Negatif log-risk kenarı, derin zincir çağrı yığıtı taşması ve MKA köprü tuzağı testleri
+tekrar: 1
+isinma: 0
+algoritmalar:
+  - tarjan_kopru_kesme
+  - tarjan_kopru_kesme_nx
+  - dijkstra_guvenilir
+  - hatali_negatif_log_dijkstra
+  - hatali_ozyinelemeli_tarjan
+senaryolar:
+  - ad: b0_el_izi
+    tur: b0
+  - ad: negatif_log_tuzak
+    tur: negatif_log_tuzak
+  - ad: derin_zincir_2500
+    tur: derin_zincir
+    dugum_sayisi: 2500
