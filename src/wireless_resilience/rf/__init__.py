@@ -1,0 +1,1 @@
+"""RF propagation and fault-injection helpers."""
