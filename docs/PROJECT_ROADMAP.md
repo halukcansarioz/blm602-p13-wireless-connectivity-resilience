@@ -8,7 +8,7 @@
 - [x] NLOS loss injection helper.
 - [x] Iterative Tarjan bridge detection.
 - [x] Reliability-weighted Log-Dijkstra.
-- [x] Kruskal MST and greedy bridge-cut augmentation baseline.
+- [x] Kruskal MST, greedy bridge-cut augmentation, and 2-edge-connectivity-preserving sparse pruning baseline.
 - [x] Dense λ₂ reference and neighbor-update iterative estimator.
 - [x] C++20 CSR graph loader, Tarjan, and Log-Dijkstra.
 - [x] Python unit tests, original N0–N5 notebooks, experiment runner, CI workflow.
