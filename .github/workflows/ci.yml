@@ -1,4 +1,4 @@
-name: Python tests and C++20 build
+name: Python tests, C++20 parity, and end-to-end RF demo
 
 on:
   push:
@@ -14,11 +14,17 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -e ".[dev]"
       - run: pytest -q
+      - run: python scripts/run_rf_pipeline.py --input configs/rf_links_example.csv --output-dir results/ci_rf_demo
 
-  cpp20:
+  cpp20-parity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
       - run: cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel
       - run: ./build/kablosuz_motor configs/demo_links.csv 0
+      - run: pytest -q tests/test_cpp_parity.py
