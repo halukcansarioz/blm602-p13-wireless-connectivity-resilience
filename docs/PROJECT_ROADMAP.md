@@ -1,41 +1,44 @@
 # P13 implementation roadmap and deliverable status
 
-## Implemented baseline in the repository
+## Implemented in the current repository
 
-- [x] Python undirected probability-weighted graph model and CSV loader.
+- [x] Undirected probability-weighted graph model and CSV input.
 - [x] COST231-Hata outdoor path-loss function with nominal-domain validation.
-- [x] Explicit wall-penetration loss and logistic SNR-to-success scenario mapping.
-- [x] End-to-end RF CSV ingestion that computes path loss, RSSI, SNR, link probability, and graph edges.
-- [x] NLOS wall-loss scenario inputs and minimum-probability edge filtering.
+- [x] Separate wall-penetration losses and logistic SNR-to-success scenario mapping.
+- [x] End-to-end RF CSV pipeline: path loss, total loss, RSSI, SNR, probability, threshold filtering, and graph creation.
+- [x] NLOS fault injection and per-link RF measurement CSV export.
 - [x] Iterative Tarjan bridge detection in Python and C++20.
 - [x] Reliability-weighted Log-Dijkstra in Python and C++20.
-- [x] Kruskal MST, greedy bridge-cut augmentation, and 2-edge-connectivity-preserving sparse pruning.
-- [x] Dense lambda-2 reference and neighbour-only Metropolis average-consensus estimator.
-- [x] Optional CuPy/CUDA lambda-2 implementation (hardware benchmark still required).
-- [x] C++20 CSR graph loader, Tarjan and Log-Dijkstra; CI checks Python/C++ parity on a common fixture.
-- [x] Python unit tests, original N0-N5 notebooks, RF pipeline runner, experiment protocol, CI workflow.
+- [x] Kruskal MST, greedy bridge-cut augmentation, and 2-edge-connectivity-preserving pruning.
+- [x] Dense λ₂ reference and Metropolis neighbour-consensus iteration simulator.
+- [x] Optional CuPy/CUDA λ₂ implementation (GPU execution and benchmarking remain).
+- [x] C++20 CSR loader, Tarjan and Log-Dijkstra; CI compares bridge sets and shortest-route reliability against Python.
+- [x] Python unit tests, original N0–N5 learning notebooks, RF demo runner, and experiment protocol.
+- [x] GitHub Actions: Python tests, end-to-end RF demo, C++20 build, and cross-language parity.
+- [x] Reproducible defense-material generator; GitHub Actions exports editable PPTX/DOCX and PDF files to `docs/deliverables/`.
 
-## Still required from the official course package / student
+## Remaining / conditional requirements
 
-- [ ] Add the instructor's original 04b_pilot_ogrenci_paketi.zip or extracted official files.
-- [ ] Read and reconcile implementation details with 02_ogrenci_proje_yol_haritasi.md.
-- [ ] Review M1A/M1B and S1-S3 material; add links or permitted copies where licensing allows.
-- [ ] Confirm whether the required propagation model is COST231-Hata, COST231 Multi-Wall, Walfisch-Ikegami, or another exact model; implement that exact variant if different.
-- [ ] Calibrate the logistic success mapping with radio measurements or replace it with a documented modem packet-error curve.
-- [ ] Replace the synthetic demo topology with a documented field scenario and calibrated radio parameters.
-- [ ] Deploy the consensus estimator across real processes/devices if the rubric requires distributed execution rather than a synchronous protocol simulator.
-- [ ] Extend C++ coverage beyond Tarjan/Log-Dijkstra if the rubric requires all algorithms in both languages.
-- [ ] Run experiments on the target host; commit raw CSV/JSON outputs with platform/compiler metadata.
-- [ ] Run and report the optional GPU implementation on the target CUDA hardware if GPU execution is mandatory.
-- [ ] Update the final report and defense presentation with verified outputs and measured limitations.
+- [ ] Add the instructor's official `04b_pilot_ogrenci_paketi.zip` and extracted files.
+- [ ] Compare against `02_ogrenci_proje_yol_haritasi.md` and the exact numbered rubric.
+- [ ] Review official N0–N5, M1A/M1B, and S1–S3 material; replace original learning examples if required.
+- [ ] Confirm the exact RF propagation variant required by the instructor.
+- [ ] Calibrate the success-probability curve with radio measurements or a documented modem packet-error curve.
+- [ ] Validate on a documented, non-synthetic wireless scenario.
+- [ ] Deploy consensus λ₂ over multiple actual processes/devices if required by the course.
+- [ ] Extend C++ coverage if the rubric requires every algorithm in both languages.
+- [ ] Run the optional GPU implementation on the target CUDA hardware and commit measured results.
+- [ ] Run repeated small/medium/large graph experiments; commit raw CSV/JSON plus hardware, OS, compiler, and library metadata.
+- [ ] Update the technical report with verified data and a final rubric crosswalk.
 
-## Acceptance checks before defense
+## Acceptance checklist
 
 1. `pytest -q` passes.
 2. CMake configures and builds in C++20 mode.
-3. C++ and Python produce matching bridge sets and shortest-path reliability on shared fixtures.
+3. C++ and Python produce matching bridge sets and shortest-path reliability on the shared fixture.
 4. Every claimed 2-edge-connected output has zero bridges after a fresh Tarjan run.
-5. Consensus lambda-2 is compared against the dense reference within a stated tolerance.
-6. RF CSV input generates a graph and per-link RF measurement CSV/JSON summary.
-7. Every benchmark can be regenerated from a documented command and fixed input/seed.
-8. GPU claims are supported by execution logs and hardware identification rather than inferred from the presence of code.
+5. Consensus λ₂ matches the dense reference within the documented test tolerance.
+6. RF CSV generates a probability-weighted graph and per-link measurement CSV/JSON summary.
+7. Every benchmark is regenerable from a fixed input/seed and command.
+8. GPU claims require actual execution logs and hardware identification.
+9. The course's exact numbered rubric has been reconciled.

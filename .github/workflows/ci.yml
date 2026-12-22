@@ -15,6 +15,12 @@ jobs:
       - run: python -m pip install -e ".[dev]"
       - run: pytest -q
       - run: python scripts/run_rf_pipeline.py --input configs/rf_links_example.csv --output-dir results/ci_rf_demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-rf-demo
+          path: results/ci_rf_demo/
+          if-no-files-found: ignore
 
   cpp20-parity:
     runs-on: ubuntu-latest

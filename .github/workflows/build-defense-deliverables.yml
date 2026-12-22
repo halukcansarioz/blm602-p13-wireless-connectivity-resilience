@@ -1,0 +1,52 @@
+name: Build and commit defense deliverables
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/create_defense_materials.py"
+      - ".github/workflows/build-defense-deliverables.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install python-pptx python-docx
+      - name: Install LibreOffice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice
+      - name: Generate editable documents
+        run: |
+          mkdir -p docs/deliverables
+          P13_OUTPUT_DIR=docs/deliverables python scripts/create_defense_materials.py
+      - name: Export PDFs
+        run: |
+          libreoffice --headless --convert-to pdf --outdir docs/deliverables docs/deliverables/BLM602_P13_Savunma_Sunumu.pptx
+          libreoffice --headless --convert-to pdf --outdir docs/deliverables docs/deliverables/BLM602_P13_Konusma_Metni.docx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p13-defense-materials
+          path: docs/deliverables/
+      - name: Commit generated deliverables
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/deliverables/*.pptx docs/deliverables/*.docx docs/deliverables/*.pdf
+          if git diff --cached --quiet; then
+            echo "Defense deliverables are already up to date."
+            exit 0
+          fi
+          git commit -m "Build updated defense presentation and speech PDFs"
+          git push
