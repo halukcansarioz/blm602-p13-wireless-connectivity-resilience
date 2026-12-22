@@ -41,9 +41,9 @@ def test_cpp_rejects_duplicate_undirected_edges_like_python(tmp_path):
         pytest.skip("C++ binary is built only in the C++ CI job")
     input_path = tmp_path / "duplicate.csv"
     input_path.write_text(
-        "u,v,success_probability\\n"
-        "0,1,0.9\\n"
-        "1,0,0.8\\n",
+        "u,v,success_probability\n"
+        "0,1,0.9\n"
+        "1,0,0.8\n",
         encoding="utf-8",
     )
 
