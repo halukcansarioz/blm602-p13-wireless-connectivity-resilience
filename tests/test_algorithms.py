@@ -70,3 +70,15 @@ def test_link_budget_and_nlos_fault_decrease_probability():
     weakened, removed = inject_nlos_faults(graph, {(0,1):10})
     assert not removed
     assert weakened.edges[0].probability < .95
+
+
+def test_pruning_removes_redundant_edge_but_keeps_2_edge_connectivity():
+    graph = Graph(4, [
+        (0,1,.95), (1,2,.95), (2,3,.95), (0,3,.95), (0,2,.50)
+    ])
+    from wireless_resilience.algorithms.resilience import prune_preserving_two_edge_connectivity
+    pruned, removed = prune_preserving_two_edge_connectivity(graph)
+    assert (0,2) in removed
+    assert len(pruned.edges) == 4
+    assert find_bridges(pruned) == []
+    assert pruned.number_of_components() == 1
