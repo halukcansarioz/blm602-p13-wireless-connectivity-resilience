@@ -6,6 +6,7 @@
 #include <iostream>
 #include <limits>
 #include <queue>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -24,11 +25,17 @@ public:
     CSRGraph(int node_count, std::vector<Edge> input)
         : n(node_count), edges(std::move(input)) {
         std::vector<int> degree(static_cast<std::size_t>(n), 0);
+        std::set<std::pair<int,int>> unique_edges;
         for (const auto& e : edges) {
             if (e.u < 0 || e.v < 0 || e.u >= n || e.v >= n || e.u == e.v)
                 throw std::runtime_error("invalid edge endpoint");
             if (!(e.probability > 0.0 && e.probability <= 1.0))
                 throw std::runtime_error("probability must satisfy 0 < p <= 1");
+            const std::pair<int,int> normalized{
+                std::min(e.u, e.v), std::max(e.u, e.v)
+            };
+            if (!unique_edges.insert(normalized).second)
+                throw std::runtime_error("duplicate/parallel undirected edge is not supported");
             ++degree[static_cast<std::size_t>(e.u)];
             ++degree[static_cast<std::size_t>(e.v)];
         }

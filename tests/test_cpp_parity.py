@@ -32,3 +32,27 @@ def test_cpp20_matches_python_bridges_and_log_dijkstra():
     assert cpp["path_reliability"] == pytest.approx(python_reliability, rel=1e-8)
     if python_path:
         assert math.isfinite(cpp["log_cost"])
+
+
+
+def test_cpp_rejects_duplicate_undirected_edges_like_python(tmp_path):
+    executable = Path("build/kablosuz_motor")
+    if not executable.exists():
+        pytest.skip("C++ binary is built only in the C++ CI job")
+    input_path = tmp_path / "duplicate.csv"
+    input_path.write_text(
+        "u,v,success_probability\\n"
+        "0,1,0.9\\n"
+        "1,0,0.8\\n",
+        encoding="utf-8",
+    )
+
+    cpp_result = subprocess.run(
+        [str(executable), str(input_path), "0"],
+        capture_output=True, text=True,
+    )
+    assert cpp_result.returncode != 0
+    assert "duplicate/parallel" in cpp_result.stderr
+
+    with pytest.raises(ValueError, match="parallel/duplicate"):
+        Graph.from_csv(input_path)
