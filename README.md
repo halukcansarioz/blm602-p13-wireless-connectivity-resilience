@@ -1,90 +1,84 @@
 # BLM602 P13 — Wireless Network Connectivity Resilience
 
-**COST231/NLOS RF Fault Injection, Sparse Topology Pruning, and Distributed Algebraic Connectivity (λ₂)**
+**COST231-Hata / NLOS Link-Loss Modeling, RF Fault Injection, Sparse Resilience Augmentation, and Algebraic Connectivity (λ₂)**
 
-- **Author:** Haluk Can Sarıöz (`255112046`) — Kocaeli University, Computer Engineering
-- **Advisor:** Assoc. Prof. A. B. İNNER
-- **Course:** BLM602 Graph Theory and Algorithms (`2026–2027 Fall`)
-- **Core Algorithm Family:** Iterative Tarjan · Log-Dijkstra · Kruskal MST + 2-Edge-Connected Pruning · Distributed Fiedler (λ₂)
+This repository contains a reproducible implementation baseline for the assigned P13 topic. It distinguishes implemented code, generated experiment outputs, and course-supplied material that has not been provided to this workspace.
 
----
+## Status and scope
 
-## Problem & Architecture
+- Python: graph model, COST231-Hata outdoor path-loss calculation, explicit wall-loss extension, NLOS fault injection, iterative Tarjan bridge detection, reliability-weighted Log-Dijkstra, Kruskal MST, greedy augmentation toward 2-edge connectivity, and λ₂ estimation.
+- C++20: CSR graph loader, iterative Tarjan bridge detection, and reliability-weighted Dijkstra command-line engine.
+- Tests: deterministic unit tests for the Python algorithms and RF model.
+- Notebooks: N0–N5 original learning sequence.
+- Experiments: deterministic toy input graph and a script that writes local CSV/JSON measurements when run.
+- **Not included:** the instructor's original 04b_pilot_ogrenci_paketi.zip, official N0–N5 notebooks, GPU pilot infrastructure, M1A/M1B material, S1–S3 slides, and official project roadmap. These files were not available among the connected files. The notebooks here are original teaching notebooks, not copies of the course pack.
 
-Autonomous robot swarms and industrial sensor networks must preserve uninterrupted communication despite concrete walls, non-line-of-sight (NLOS) attenuation, and regional RF jamming. This repository provides a 3-layer Python architecture (`teaching`, `CSR+Numba`, `NetworkX/SciPy`) plus a high-scale C++20 CSR engine, RF fault injection benchmarks, PRIMM notebooks (`N0–N5`), automated `pytest` parity checks, and measured JSON evidence.
+The previous README contained performance numbers that could not be independently reproduced from repository files. Those unverified figures are removed. No benchmark result is claimed until the experiment script is run on a named machine and its output is committed.
 
-### Repository Structure
+## Repository layout
 
 ```text
-├── araclar/                  # Terminology checker
+.
+├── P13_Project_Report_EN.pdf
+├── README.md
+├── pyproject.toml
+├── configs/demo_links.csv
+├── cpp/
 ├── docs/
-│   ├── figures/              # Performance charts generated from JSON logs
-│   └── deliverables/         # 2-page PDF report, 12-slide PPTX deck, DOCX speech script
-├── ortak/                    # Shared graph, experiment, measurement, and prediction utilities
-├── projeler/kablosuz-baglanti-dayaniklilik/
-│   ├── algoritmalar/         # ogretim.py, muhendislik_csr.py, kutuphane.py
-│   ├── cpp/src/              # C++20 CSR engine (kablosuz_motor.cpp)
-│   ├── deneyler/             # d01–d05 YAML experiment configs
-│   ├── hatali/               # Intentionally broken variants for assumption-breaking tests
-│   ├── notebooks/            # N0–N5 PRIMM notebooks
-│   ├── sonuclar/             # Verified JSON benchmark outputs (d01–d06, b4)
-│   ├── testler/              # pytest parity & broken-variant capture tests
-│   └── veri_ve_uretecler/    # COST231/NLOS channel, topology, and RF fault injectors
-└── pyproject.toml
+├── notebooks/N0...N5
+├── results/templates/measurements.csv
+├── scripts/run_experiments.py
+├── src/wireless_resilience/
+└── tests/
 ```
 
----
+## Requirements and quick start
 
-## Quick Start & Live Demo
-
-### 1. Environment Setup & Verification (`pytest`)
+Python 3.10+, NumPy, pytest, C++20 compiler, and CMake.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install numpy scipy networkx numba pytest pyyaml matplotlib
-
-pytest projeler/kablosuz-baglanti-dayaniklilik/testler -v
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -e ".[dev]"
+pytest -q
+python scripts/run_experiments.py --input configs/demo_links.csv --output-dir results/generated --runs 5
 ```
 
-### 2. Compile & Run the C++20 High-Scale CSR Engine
+Build the C++20 engine:
 
 ```bash
-g++ -std=c++20 -O3 -o kablosuz_motor   projeler/kablosuz-baglanti-dayaniklilik/cpp/src/kablosuz_motor.cpp
-./kablosuz_motor
+cmake -S cpp -B build
+cmake --build build --config Release
+./build/kablosuz_motor configs/demo_links.csv 0
 ```
 
-### 3. Project Deliverables
+Input CSV format: `u,v,success_probability`. Vertices are numbered from zero; each row represents one undirected edge; probability must satisfy 0 < p ≤ 1.
 
-- **Report (2-page PDF):** `docs/deliverables/P13_Project_Report_EN.pdf`
-- **Presentation (12-slide PPTX):** `docs/deliverables/P13_Project_Presentation_EN.pptx`
-- **Speech Script (DOCX):** `docs/deliverables/P13_Speech_Script_EN.docx`
+## Mathematical model
 
----
+For independent edge success probabilities p, use additive reliability cost w(e) = -ln(p). Minimizing the sum of these costs maximizes the product of link success probabilities along a path.
 
-## Verified Benchmark Summary (`sonuclar/*.json`)
+The graph is undirected. COST231-Hata estimates outdoor macro-cell path loss only within its nominal parameter range. Additional wall penetration losses are added as a separately declared scenario model; this is not presented as a full COST231 Multi-Wall or Walfisch–Ikegami implementation. See [MODEL_ASSUMPTIONS.md](docs/MODEL_ASSUMPTIONS.md).
 
-| Scale / Host | Vertices (n) | Edges (m) | Tarjan (ms) | Dijkstra (ms) | Memory / Note |
-|---|---:|---:|---:|---:|---|
-| B0 (Hand-trace · Python) | 10 | 28* | 0.024 | 0.026 | CSR 0.0006 MB |
-| B2 (Campus · Python/CSR) | 500 | 10,896* | 5.874 | 3.711 | CSR 0.210 MB |
-| B3 (Swarm · Python/CSR) | 2,500 | 21,054* | 13.010 | 1.724 | CSR 0.410 MB |
-| B4 · `01_ROG_UBUNTU` (C++20) | 200,000 | 1,000,000 | 7.373 | 0.052 | Peak RSS 44.0 MB |
-| B4 · `15_EXA2` (C++20 ARM64) | 2,000,000 | 10,000,000 | 77.092 | 4.039 | Peak RSS 407.1 MB (**116,788×** savings) |
+## Algorithms
 
-*\*B0–B3 Python JSON logs report directed edge pairs (`2·|E|`); B4 C++20 logs report undirected edges (`|E|`).*
+- Tarjan iterative DFS: O(V + E).
+- Log-Dijkstra with binary heap: O((V + E) log V).
+- Kruskal MST: O(E log E).
+- Resilience augmentation: starts with an MST and adds the cheapest available non-tree edge that crosses a currently bridged cut. This transparent greedy heuristic is not a globally minimum-cost augmentation solver.
+- λ₂: dense eigenvalue reference plus sparse neighbor-update power iteration. The latter uses global mean/norm reductions in a single-process simulator; a fully peer-to-peer consensus implementation remains future work.
 
-![B2 Campus Runtimes](docs/figures/chart_b2_runtimes_en.png)
-![C++20 Scale & Peak RSS](docs/figures/chart_cpp_scale_en.png)
+A connected undirected graph is 2-edge-connected exactly when it has no bridge. **Positive λ₂ alone does not prove 2-edge connectivity.** These are separate checks.
 
----
+## Reproducibility
 
-## Peer-Reviewed References (DOI)
+The experiment script records run count, seed, graph size, bridge/component counts, λ₂ estimates, algorithm timings, Python/platform information, and input path. It generates host-specific files only when run. The included graph is synthetic and is for teaching, not a real wireless site survey.
 
-1. M. Fiedler (1973), *Czech. Math. J.*, 23(2), 298–305. DOI: `10.21136/CMJ.1973.101168`
-2. L. Sabattini, N. Chopra, C. Secchi (2013), *IJRR*, 32(12), 1411–1428. DOI: `10.1177/0278364913499085`
-3. R. E. Tarjan (1972), *SIAM J. Comput.*, 1(2), 146–160. DOI: `10.1137/0201010`
-4. R. E. Tarjan (1974), *Inf. Process. Lett.*, 2(6), 160–161. DOI: `10.1016/0020-0190(74)90003-9`
-5. E. W. Dijkstra (1959), *Numer. Math.*, 1, 269–271. DOI: `10.1007/BF01386390`
-6. J. B. Kruskal (1956), *Proc. AMS*, 7(1), 48–50. DOI: `10.1090/S0002-9939-1956-0078686-7`
-7. N. Jadhav et al. (2026), *IEEE RA-L*. DOI: `10.1109/LRA.2026.3711857`
+## Course deliverables
+
+The existing PDF report in the repository root is retained. The official course package and P13-specific presentation/speech files were not available in the connected files, so they have not been fabricated. Add the instructor-provided files when available.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
