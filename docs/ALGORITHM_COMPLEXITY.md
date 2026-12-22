@@ -7,7 +7,7 @@ Let V be the number of vertices and E the number of undirected edges.
 | Bridge detection | Iterative Tarjan DFS | O(V + E) | O(V + E) |
 | Reliability path | Binary-heap Dijkstra with -ln(p) | O((V + E) log V) | O(V + E) |
 | Minimum spanning tree | Kruskal + disjoint-set union | O(E log E) | O(V + E) |
-| Bridge-cut augmentation | Repeated bridge detection and cut scans | O(K(V + E) + K E(V + E)) worst-case in this simple reference | O(V + E) |
+| Bridge-cut augmentation | Repeated bridge detection and cut scans | O(K(V + E) + K E(V + E)) worst-case in this simple reference | O(V + E) |\n| 2-edge-preserving pruning | Try each edge deletion and rerun connectivity/bridge checks | O(E(V + E)) | O(V + E) |
 | Dense λ₂ reference | Dense Laplacian + symmetric eigensolver | O(V³) typical | O(V²) |
 | Neighbor-update λ₂ | T sparse Laplacian-vector products | O(T(V + E)) | O(V + E) |
 
