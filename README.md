@@ -75,9 +75,11 @@ A connected undirected graph is 2-edge-connected exactly when it has no bridge. 
 
 The experiment script records run count, seed, graph size, bridge/component counts, λ₂ estimates, algorithm timings, Python/platform information, and input path. It generates host-specific files only when run. The included graph is synthetic and is for teaching, not a real wireless site survey.
 
-## Course deliverables
+## Course deliverables and implementation audit
 
-The existing PDF report in the repository root is retained. The official course package and P13-specific presentation/speech files were not available in the connected files, so they have not been fabricated. Add the instructor-provided files when available.
+The technical audit records the current implementation status, known gaps, and a recommended completion order: [REQUIREMENTS_AUDIT.md](docs/REQUIREMENTS_AUDIT.md). It should be checked against the official instructor package and numbered rubric before claiming full compliance.
+
+The existing PDF report in the repository root is retained. The official course package and P13-specific course templates were not available in the connected files, so they have not been fabricated. Add instructor-provided material when available.
 
 ## License
 
