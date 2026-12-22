@@ -89,3 +89,30 @@ def augment_to_two_edge_connected(
         selected.add(pair)
         added.append(pair)
         current = Graph(current.n, [*current.edges, best])
+
+
+def prune_preserving_two_edge_connectivity(
+    graph: Graph,
+) -> tuple[Graph, list[tuple[int, int]]]:
+    """Greedily remove expensive edges while preserving 2-edge connectivity.
+
+    The input must be a simple, connected, bridgeless graph with at least
+    three vertices. Edges are tried from largest -ln(p) cost to smallest.
+    The result is inclusion-minimal under this greedy pass, not globally
+    minimum-cost or minimum-cardinality.
+    """
+    if graph.n < 3:
+        raise ValueError("simple 2-edge-connected graphs require at least 3 vertices")
+    if graph.number_of_components() != 1 or find_bridges(graph):
+        raise ValueError("pruning requires a connected, bridgeless input graph")
+
+    current = graph
+    removed: list[tuple[int, int]] = []
+    for edge in sorted(graph.edges, key=lambda e: (e.cost, e.u, e.v), reverse=True):
+        pair = (edge.u, edge.v)
+        trial_edges = [e for e in current.edges if (e.u, e.v) != pair]
+        trial = Graph(current.n, trial_edges)
+        if trial.number_of_components() == 1 and not find_bridges(trial):
+            current = trial
+            removed.append(pair)
+    return current, removed
