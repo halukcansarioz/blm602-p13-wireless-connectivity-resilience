@@ -27,6 +27,9 @@ def test_cpp20_matches_python_bridges_and_log_dijkstra():
 
     assert cpp["nodes"] == graph.n
     assert cpp["edges"] == len(graph.edges)
+    assert cpp["m_undirected"] == len(graph.edges)
+    assert cpp["m_directed"] == 2 * len(graph.edges)
+    assert cpp["edge_convention"] == "undirected"
     assert cpp["bridges"] == [list(edge) for edge in find_bridges(graph)]
     assert cpp["path"] == python_path
     assert cpp["path_reliability"] == pytest.approx(python_reliability, rel=1e-8)
