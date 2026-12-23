@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <numeric>
 #include <queue>
 #include <sstream>
 #include <stdexcept>
@@ -14,6 +15,43 @@
 #include <vector>
 
 struct Edge { int u{}; int v{}; double probability{}; };
+
+class DSU {
+    std::vector<int> parent, rank;
+public:
+    explicit DSU(int n) : parent(static_cast<std::size_t>(n)), rank(static_cast<std::size_t>(n), 0) {
+        std::iota(parent.begin(), parent.end(), 0);
+    }
+    int find(int x) {
+        while (parent[static_cast<std::size_t>(x)] != x) {
+            parent[static_cast<std::size_t>(x)] =
+                parent[static_cast<std::size_t>(parent[static_cast<std::size_t>(x)])];
+            x = parent[static_cast<std::size_t>(x)];
+        }
+        return x;
+    }
+    bool unite(int a, int b) {
+        a = find(a);
+        b = find(b);
+        if (a == b) return false;
+        if (rank[static_cast<std::size_t>(a)] < rank[static_cast<std::size_t>(b)]) std::swap(a, b);
+        parent[static_cast<std::size_t>(b)] = a;
+        if (rank[static_cast<std::size_t>(a)] == rank[static_cast<std::size_t>(b)])
+            ++rank[static_cast<std::size_t>(a)];
+        return true;
+    }
+};
+
+struct TarjanResult {
+    std::vector<std::pair<int,int>> bridges;
+    std::vector<int> articulation_points;
+};
+
+struct MSTResult {
+    bool connected{};
+    double total_cost{};
+    std::vector<std::pair<int,int>> edges;
+};
 
 class CSRGraph {
 public:
@@ -36,8 +74,8 @@ public:
             ++degree[static_cast<std::size_t>(e.v)];
         }
         std::sort(normalized_edges.begin(), normalized_edges.end());
-        if (std::adjacent_find(normalized_edges.begin(), normalized_edges.end()) != normalized_edges.end())    
-                  throw std::runtime_error("duplicate/parallel undirected edge is not supported");  
+        if (std::adjacent_find(normalized_edges.begin(), normalized_edges.end()) != normalized_edges.end())
+            throw std::runtime_error("duplicate/parallel undirected edge is not supported");
         offsets.assign(static_cast<std::size_t>(n) + 1, 0);
         for (int i = 0; i < n; ++i)
             offsets[static_cast<std::size_t>(i + 1)] =
@@ -54,10 +92,12 @@ public:
         }
     }
 
-    std::vector<std::pair<int,int>> bridges() const {
+    TarjanResult tarjan() const {
         std::vector<int> disc(static_cast<std::size_t>(n), -1), low(static_cast<std::size_t>(n), -1);
         std::vector<int> parent(static_cast<std::size_t>(n), -1), parent_edge(static_cast<std::size_t>(n), -1);
-        std::vector<std::pair<int,int>> result;
+        std::vector<int> child_count(static_cast<std::size_t>(n), 0);
+        std::vector<char> is_cut(static_cast<std::size_t>(n), 0);
+        std::vector<std::pair<int,int>> bridges;
         int timer = 0;
         struct Frame { int u; int cursor; };
         for (int root = 0; root < n; ++root) {
@@ -75,6 +115,7 @@ public:
                     if (disc[static_cast<std::size_t>(v)] == -1) {
                         parent[static_cast<std::size_t>(v)] = u;
                         parent_edge[static_cast<std::size_t>(v)] = eid;
+                        ++child_count[static_cast<std::size_t>(u)];
                         disc[static_cast<std::size_t>(v)] = low[static_cast<std::size_t>(v)] = timer++;
                         stack.push_back({v, offsets[static_cast<std::size_t>(v)]});
                     } else {
@@ -89,14 +130,47 @@ public:
                             std::min(low[static_cast<std::size_t>(p)], low[static_cast<std::size_t>(u)]);
                         if (low[static_cast<std::size_t>(u)] > disc[static_cast<std::size_t>(p)]) {
                             const auto& e = edges[static_cast<std::size_t>(parent_edge[static_cast<std::size_t>(u)])];
-                            result.emplace_back(std::min(e.u,e.v), std::max(e.u,e.v));
+                            bridges.emplace_back(std::min(e.u,e.v), std::max(e.u,e.v));
+                        }
+                        if (parent[static_cast<std::size_t>(p)] != -1 &&
+                            low[static_cast<std::size_t>(u)] >= disc[static_cast<std::size_t>(p)]) {
+                            is_cut[static_cast<std::size_t>(p)] = 1;
                         }
                     }
                 }
             }
+            if (child_count[static_cast<std::size_t>(root)] > 1)
+                is_cut[static_cast<std::size_t>(root)] = 1;
         }
-        std::sort(result.begin(), result.end());
-        return result;
+        std::sort(bridges.begin(), bridges.end());
+        std::vector<int> articulation_points;
+        for (int i = 0; i < n; ++i) {
+            if (is_cut[static_cast<std::size_t>(i)]) articulation_points.push_back(i);
+        }
+        return {std::move(bridges), std::move(articulation_points)};
+    }
+
+    MSTResult kruskal_mst() const {
+        if (n <= 1) return {true, 0.0, {}};
+        std::vector<std::tuple<double,int,int>> weighted;
+        weighted.reserve(edges.size());
+        for (const auto& e : edges) {
+            weighted.emplace_back(-std::log(e.probability), std::min(e.u, e.v), std::max(e.u, e.v));
+        }
+        std::sort(weighted.begin(), weighted.end());
+        DSU dsu(n);
+        std::vector<std::pair<int,int>> selected;
+        selected.reserve(static_cast<std::size_t>(n - 1));
+        double total_cost = 0.0;
+        for (const auto& [cost, u, v] : weighted) {
+            if (dsu.unite(u, v)) {
+                selected.emplace_back(u, v);
+                total_cost += cost;
+                if (static_cast<int>(selected.size()) == n - 1) break;
+            }
+        }
+        const bool connected = static_cast<int>(selected.size()) == n - 1;
+        return {connected, total_cost, std::move(selected)};
     }
 
     std::tuple<double,std::vector<int>,double> dijkstra(int source, int target) const {
@@ -162,7 +236,8 @@ int main(int argc,char** argv) {
         int source=(argc==3)?std::stoi(argv[2]):0;
         const CSRGraph graph=load_csv(argv[1]);
         int target=graph.n-1;
-        const auto bridges=graph.bridges();
+        const auto tarjan_res=graph.tarjan();
+        const auto mst_res=graph.kruskal_mst();
         const auto [cost,path,reliability]=graph.dijkstra(source,target);
         const std::size_t m_undirected = graph.edges.size();
         const std::size_t m_directed = graph.to.size();
@@ -172,9 +247,24 @@ int main(int argc,char** argv) {
                  <<",\"m_undirected\":"<<m_undirected
                  <<",\"m_directed\":"<<m_directed
                  <<",\"edge_convention\":\"undirected\""
-                 <<",\"bridge_count\":"<<bridges.size()<<",\"bridges\":[";
-        for (std::size_t i=0;i<bridges.size();++i) {
-            if(i) std::cout<<","; std::cout<<"["<<bridges[i].first<<","<<bridges[i].second<<"]";
+                 <<",\"bridge_count\":"<<tarjan_res.bridges.size()<<",\"bridges\":[";
+        for (std::size_t i=0;i<tarjan_res.bridges.size();++i) {
+            if (i) std::cout<<",";
+            std::cout<<"["<<tarjan_res.bridges[i].first<<","<<tarjan_res.bridges[i].second<<"]";
+        }
+        std::cout<<"],\"articulation_point_count\":"<<tarjan_res.articulation_points.size()
+                 <<",\"articulation_points\":[";
+        for (std::size_t i=0;i<tarjan_res.articulation_points.size();++i) {
+            if (i) std::cout<<",";
+            std::cout<<tarjan_res.articulation_points[i];
+        }
+        std::cout<<"],\"mst_connected\":"<<(mst_res.connected?"true":"false")
+                 <<",\"mst_edge_count\":"<<mst_res.edges.size()
+                 <<",\"mst_total_cost\":"<<mst_res.total_cost
+                 <<",\"mst_edges\":[";
+        for (std::size_t i=0;i<mst_res.edges.size();++i) {
+            if (i) std::cout<<",";
+            std::cout<<"["<<mst_res.edges[i].first<<","<<mst_res.edges[i].second<<"]";
         }
         std::cout<<"],\"source\":"<<source<<",\"target\":"<<target<<",\"log_cost\":";
         if(std::isfinite(cost)) std::cout<<cost; else std::cout<<"null";
