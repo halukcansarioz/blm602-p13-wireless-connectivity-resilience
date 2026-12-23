@@ -2,6 +2,22 @@
 
 All notable changes to `blm602-p13-wireless-connectivity-resilience` are documented in this file.
 
+## [Unreleased]
+
+### Changed
+- Replaced `std::set` edge deduplication in `cpp/src/kablosuz_motor.cpp` (`99bfe6f`) with contiguous `std::vector` + `std::sort` + `std::adjacent_find` to lower heap overhead on large CSV inputs.
+
+### Tests
+- Asserted `m_undirected`, `m_directed`, and `edge_convention == "undirected"` in `tests/test_cpp_parity.py` (`34e5b74`).
+
+## [1.0.1] - 2026-12-23
+
+### Fixed
+- Added per-edge `edge_id` tracking and `parent_edge` check in `projeler/kablosuz-baglanti-dayaniklilik/cpp/src/kablosuz_motor.cpp` (`2184172`) to prevent false bridge counts when synthetic shortcut generation draws parallel edges.
+
+### Changed
+- Removed redundant Rayleigh denominator consensus pass from `src/wireless_resilience/algorithms/lambda2.py` (`e44d074`), cutting simulated message rounds per power iteration.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added
