@@ -6,7 +6,6 @@
 #include <iostream>
 #include <limits>
 #include <queue>
-#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -25,20 +24,20 @@ public:
     CSRGraph(int node_count, std::vector<Edge> input)
         : n(node_count), edges(std::move(input)) {
         std::vector<int> degree(static_cast<std::size_t>(n), 0);
-        std::set<std::pair<int,int>> unique_edges;
+        std::vector<std::pair<int,int>> normalized_edges;
+        normalized_edges.reserve(edges.size());
         for (const auto& e : edges) {
             if (e.u < 0 || e.v < 0 || e.u >= n || e.v >= n || e.u == e.v)
                 throw std::runtime_error("invalid edge endpoint");
             if (!(e.probability > 0.0 && e.probability <= 1.0))
                 throw std::runtime_error("probability must satisfy 0 < p <= 1");
-            const std::pair<int,int> normalized{
-                std::min(e.u, e.v), std::max(e.u, e.v)
-            };
-            if (!unique_edges.insert(normalized).second)
-                throw std::runtime_error("duplicate/parallel undirected edge is not supported");
+            normalized_edges.emplace_back(std::min(e.u, e.v), std::max(e.u, e.v));
             ++degree[static_cast<std::size_t>(e.u)];
             ++degree[static_cast<std::size_t>(e.v)];
         }
+        std::sort(normalized_edges.begin(), normalized_edges.end());
+        if (std::adjacent_find(normalized_edges.begin(), normalized_edges.end()) != normalized_edges.end())    
+                  throw std::runtime_error("duplicate/parallel undirected edge is not supported");  
         offsets.assign(static_cast<std::size_t>(n) + 1, 0);
         for (int i = 0; i < n; ++i)
             offsets[static_cast<std::size_t>(i + 1)] =
