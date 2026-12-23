@@ -7,6 +7,7 @@ import pytest
 
 from wireless_resilience.algorithms.log_dijkstra import log_dijkstra
 from wireless_resilience.algorithms.tarjan import find_bridges
+from wireless_resilience.algorithms.resilience import kruskal_mst
 from wireless_resilience.model import Graph
 
 
@@ -31,6 +32,11 @@ def test_cpp20_matches_python_bridges_and_log_dijkstra():
     assert cpp["m_directed"] == 2 * len(graph.edges)
     assert cpp["edge_convention"] == "undirected"
     assert cpp["bridges"] == [list(edge) for edge in find_bridges(graph)]
+    mst = kruskal_mst(graph)
+    assert cpp["articulation_point_count"] == len(cpp["articulation_points"])
+    assert cpp["mst_connected"] is True
+    assert cpp["mst_edge_count"] == len(mst.edges)
+    assert cpp["mst_total_cost"] == pytest.approx(sum(e.cost for e in mst.edges), rel=1e-8)
     assert cpp["path"] == python_path
     assert cpp["path_reliability"] == pytest.approx(python_reliability, rel=1e-8)
     if python_path:
