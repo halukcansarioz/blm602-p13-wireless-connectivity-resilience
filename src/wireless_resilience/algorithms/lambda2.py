@@ -174,12 +174,8 @@ def lambda2_peer_consensus(
             max_rounds=consensus_max_rounds, tolerance=consensus_tolerance,
         )
         total_consensus_rounds += rounds
-        denominator, rounds = _consensus_average(
-            vector * vector, neighbour_weights, self_weights,
-            max_rounds=consensus_max_rounds, tolerance=consensus_tolerance,
-        )
-        total_consensus_rounds += rounds
-        estimate = max(0.0, numerator / max(denominator, 1e-30))
+        # vector is already normalized to unit mean square via consensus above
+        estimate = max(0.0, numerator)
 
         if previous >= 0 and abs(estimate - previous) <= tolerance * max(1.0, estimate):
             return estimate, iteration, total_consensus_rounds
