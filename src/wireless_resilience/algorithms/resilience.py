@@ -39,8 +39,10 @@ def kruskal_mst(graph: Graph) -> Graph:
     return Graph(graph.n, selected)
 
 def _reachable_without_edge(graph: Graph, start: int,
-                            excluded: tuple[int, int]) -> set[int]:
-    adj = graph.adjacency()
+                            excluded: tuple[int, int],
+                            adj: list[list[tuple[int, int]]] | None = None) -> set[int]:
+    if adj is None:
+        adj = graph.adjacency()
     seen = {start}
     queue = deque([start])
     while queue:
@@ -72,9 +74,10 @@ def augment_to_two_edge_connected(
         bridges = find_bridges(current)
         if not bridges:
             return current, True, added
+        current_adj = current.adjacency()
         best: Edge | None = None
         for bridge in bridges:
-            side = _reachable_without_edge(current, bridge[0], bridge)
+            side = _reachable_without_edge(current, bridge[0], bridge, current_adj)
             for pair, candidate in original_by_pair.items():
                 if pair in selected:
                     continue
@@ -112,7 +115,8 @@ def prune_preserving_two_edge_connectivity(
         pair = (edge.u, edge.v)
         trial_edges = [e for e in current.edges if (e.u, e.v) != pair]
         trial = Graph(current.n, trial_edges)
-        if trial.number_of_components() == 1 and not find_bridges(trial):
+        # Removing an edge from a bridgeless connected graph preserves connectivity.
+        if not find_bridges(trial):
             current = trial
             removed.append(pair)
     return current, removed
