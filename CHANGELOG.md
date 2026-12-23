@@ -2,7 +2,15 @@
 
 All notable changes to `blm602-p13-wireless-connectivity-resilience` are documented in this file.
 
-## [Unreleased]
+## [1.0.3] - 2026-12-23
+
+### Changed
+- Reused the adjacency list across bridge-cut BFS calls in `augment_to_two_edge_connected` and removed the redundant connectivity BFS check in `prune_preserving_two_edge_connectivity` (`src/wireless_resilience/algorithms/resilience.py`, `0f7edf4`).
+
+### Fixed
+- Fixed double-escaped `\\n` sequences in `notebooks/N4_mst_resilience.ipynb` (`12d8803`) so all 6/6 English walkthrough notebooks (`N0–N5`) execute cleanly.
+
+## [1.0.2] - 2026-12-23
 
 ### Changed
 - Replaced `std::set` edge deduplication in `cpp/src/kablosuz_motor.cpp` (`99bfe6f`) with contiguous `std::vector` + `std::sort` + `std::adjacent_find` to lower heap overhead on large CSV inputs.
