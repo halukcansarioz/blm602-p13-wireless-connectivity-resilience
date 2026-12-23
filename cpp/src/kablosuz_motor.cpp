@@ -165,8 +165,14 @@ int main(int argc,char** argv) {
         int target=graph.n-1;
         const auto bridges=graph.bridges();
         const auto [cost,path,reliability]=graph.dijkstra(source,target);
+        const std::size_t m_undirected = graph.edges.size();
+        const std::size_t m_directed = graph.to.size();
         std::cout<<std::fixed<<std::setprecision(10);
-        std::cout<<"{\"nodes\":"<<graph.n<<",\"edges\":"<<graph.edges.size()
+        std::cout<<"{\"nodes\":"<<graph.n
+                 <<",\"edges\":"<<m_undirected
+                 <<",\"m_undirected\":"<<m_undirected
+                 <<",\"m_directed\":"<<m_directed
+                 <<",\"edge_convention\":\"undirected\""
                  <<",\"bridge_count\":"<<bridges.size()<<",\"bridges\":[";
         for (std::size_t i=0;i<bridges.size();++i) {
             if(i) std::cout<<","; std::cout<<"["<<bridges[i].first<<","<<bridges[i].second<<"]";
