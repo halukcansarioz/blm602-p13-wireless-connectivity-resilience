@@ -17,6 +17,7 @@ struct CSR {
     int32_t n = 0;
     std::vector<int32_t> indptr;
     std::vector<int32_t> indices;
+    std::vector<int32_t> edge_id; // yönsüz kenar kimliği
     std::vector<double> weights; // log-risk maliyet c(e) >= 0
 };
 
@@ -70,8 +71,10 @@ static CSR uret_uzamsal_benzeri_csr(int32_t n, int32_t ort_derece, uint64_t tohu
     for (int32_t i = 0; i < n; ++i) g.indptr[i + 1] = g.indptr[i] + deg[i];
     size_t m2 = static_cast<size_t>(g.indptr[n]);
     g.indices.resize(m2);
+    g.edge_id.resize(m2);
     g.weights.resize(m2);
     std::vector<int32_t> cur(g.indptr.begin(), g.indptr.end() - 1);
+    int32_t eid = 0;
     for (const auto& [u, v, w] : edges) {
         int32_t pu = cur[u]++;
         int32_t pv = cur[v]++;
@@ -79,13 +82,16 @@ static CSR uret_uzamsal_benzeri_csr(int32_t n, int32_t ort_derece, uint64_t tohu
         g.weights[pu] = w;
         g.indices[pv] = u;
         g.weights[pv] = w;
+        g.edge_id[pu] = eid;
+        g.edge_id[pv] = eid;
+        ++eid;
     }
     return g;
 }
 
 static std::pair<int64_t, int64_t> tarjan_iter_csr(const CSR& g) {
     int32_t n = g.n;
-    std::vector<int32_t> disc(n, -1), low(n, 0), parent(n, -1), child(n, 0);
+    std::vector<int32_t> disc(n, -1), low(n, 0), parent(n, -1), parent_edge(n, -1), child(n, 0);
     std::vector<uint8_t> cut(n, 0);
     std::vector<int32_t> cursor(g.indptr.begin(), g.indptr.end() - 1);
     std::vector<int32_t> st;
@@ -104,9 +110,11 @@ static std::pair<int64_t, int64_t> tarjan_iter_csr(const CSR& g) {
             if (pos < end) {
                 cursor[u] = pos + 1;
                 int32_t v = g.indices[pos];
-                if (v == parent[u]) continue;
+                int32_t eid = g.edge_id[pos];
+                if (eid == parent_edge[u]) continue;
                 if (disc[v] == -1) {
                     parent[v] = u;
+                    parent_edge[v] = eid;
                     child[u]++;
                     disc[v] = low[v] = timer++;
                     st.push_back(v);
@@ -173,6 +181,7 @@ int main(int argc, char** argv) {
     int64_t directed_edges = static_cast<int64_t>(g.indices.size());
     size_t csr_bytes = g.indptr.size() * sizeof(int32_t) +
                        g.indices.size() * sizeof(int32_t) +
+                       g.edge_id.size() * sizeof(int32_t) +
                        g.weights.size() * sizeof(double);
     long rss_kb = peak_rss_kb();
 
