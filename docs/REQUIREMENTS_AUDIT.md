@@ -1,6 +1,6 @@
 # P13 Requirements and Implementation Audit
 
-**Audit date:** 2026-12-22  
+**Audit date:** 2026-12-24 (updated for v1.1.0)  
 **Audited branch:** `main`  
 **Scope:** source, tests, demo workflows, notebooks, and project documents in this repository.
 
@@ -22,15 +22,15 @@ Status definitions:
 | Wall / NLOS propagation | Partial | Separate wall-loss terms and NLOS fault injection are implemented. This is not full COST231 Multi-Wall or Walfisch–Ikegami. |
 | RF input to graph integration | Implemented as a scenario pipeline | `rf/pipeline.py` computes path loss, total loss, RSSI, SNR, logistic link-success probability, and graph edges from RF CSV. Example data are synthetic. |
 | Link-success calibration | Partial | Logistic SNR-to-probability mapping is coded and tested for expected monotonic response, but has not been calibrated to a real modem packet-error curve or site survey. |
-| Tarjan bridge detection | Implemented | Iterative implementations in Python and C++20; path/cycle tests exist. |
+| Tarjan bridge detection | Implemented | Iterative implementations in Python and C++20 (including articulation points in `cpp/src/kablosuz_motor.cpp` and `parent_edge` tracking in the synthetic benchmark motor). |
 | Reliability-aware shortest path | Implemented | Python and C++20 Log-Dijkstra use `-ln(p)`; the independence assumption is documented. CI tests cross-language output parity. |
-| Kruskal MST | Implemented | Python Kruskal; documentation correctly identifies an MST as a starting backbone, not a one-edge-failure-resilient final graph. |
+| Kruskal MST | Implemented | Python Kruskal and C++20 DSU-based Kruskal MST (`kruskal_mst()` in `cpp/src/kablosuz_motor.cpp`); CI parity checks verify connectivity, edge count, and total cost. Documentation correctly identifies an MST as a starting backbone, not a one-edge-failure-resilient final graph. |
 | Redundant-link augmentation and sparse pruning | Partial | Greedy bridge-cut augmentation and bridge-preserving edge removal exist and are tested on small graphs. They are heuristics, not globally optimal solvers; larger/adversarial validation remains. |
 | Algebraic connectivity λ₂ | Partial / advanced baseline | Dense reference and Metropolis neighbour-consensus estimator exist. The latter uses synchronous neighbour-message rounds in a single-process simulator; it has not been deployed across separate machines or radios. |
-| C++20 / CSR | Partial | CSR, Tarjan, Log-Dijkstra, JSON CLI output exist. CI verifies bridge-set and shortest-route parity; the remaining Python RF, augmentation/pruning and λ₂ routines are not ported to C++. |
+| C++20 / CSR | Partial | CSR, iterative Tarjan (bridges + articulation points), Log-Dijkstra, DSU-based Kruskal MST, contiguous sort+adjacent_find edge deduplication, and standardized JSON CLI output (`m_undirected`, `m_directed`, `edge_convention`). Remaining Python RF, augmentation/pruning, and λ₂ routines are not ported to C++. |
 | GPU implementation | Partial | Optional CuPy/CUDA λ₂ implementation exists. No target-GPU execution log, hardware details, or comparative benchmark is committed. |
 | Reproducible experiment tools | Partial | Existing runner records host-specific timing and memory-tracing information; RF runner creates per-link measurements and an aggregate JSON summary. Current example data are synthetic; no real site data or large-scale campaign output is committed. |
-| Unit tests and continuous integration | Implemented for the current baseline | Python tests, end-to-end RF demo, C++20 build, and Python/C++ parity run in GitHub Actions. Passing CI validates covered software behavior only; it does not prove RF accuracy or field resilience. |
+| Unit tests and continuous integration | Implemented for the current baseline | Python tests, end-to-end RF demo, terminology check (`araclar/terim_denetimi.py`), C++20 build, and Python/C++ parity (bridges, articulation-point count, MST, Log-Dijkstra, edge-count schema) run in GitHub Actions. |
 | Official course notebooks / teaching materials | Not evidenced | N0–N5 are original learning notebooks, not official instructor files. The source course package is still needed. |
 | Report, presentation, speech script, PDF exports | Implemented as repository deliverables | Generator source and GitHub Actions workflow create editable PPTX/DOCX and PDF exports. The technical claims remain bounded by the limitations above. |
 
