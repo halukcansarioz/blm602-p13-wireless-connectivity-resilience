@@ -65,3 +65,60 @@ def test_cpp_rejects_duplicate_undirected_edges_like_python(tmp_path):
 
     with pytest.raises(ValueError, match="parallel/duplicate"):
         Graph.from_csv(input_path)
+
+def test_cpp20_matches_python_on_bridged_graph_with_cuts(tmp_path):
+    executable = Path("build/kablosuz_motor")
+    if not executable.exists():
+        pytest.skip("C++ binary is built only in the C++ CI job")
+    input_path = tmp_path / "bridged.csv"
+    input_path.write_text(
+        "u,v,success_probability\n"
+        "0,1,0.9\n"
+        "1,2,0.9\n"
+        "0,2,0.8\n"
+        "2,3,0.7\n"
+        "3,4,0.95\n"
+        "4,5,0.95\n"
+        "3,5,0.85\n",
+        encoding="utf-8",
+    )
+    graph = Graph.from_csv(input_path)
+    completed = subprocess.run(
+        [str(executable), str(input_path), "0"],
+        check=True, capture_output=True, text=True,
+    )
+    cpp = json.loads(completed.stdout)
+    mst = kruskal_mst(graph)
+    _, python_path, python_reliability = log_dijkstra(graph, 0, graph.n - 1)
+
+    assert cpp["bridges"] == [list(edge) for edge in find_bridges(graph)] == [[2, 3]]
+    assert cpp["articulation_points"] == [2, 3]
+    assert cpp["articulation_point_count"] == 2
+    assert cpp["mst_connected"] is True
+    assert cpp["mst_edge_count"] == len(mst.edges) == 5
+    assert cpp["mst_total_cost"] == pytest.approx(sum(e.cost for e in mst.edges), rel=1e-8)
+    assert cpp["path"] == python_path
+    assert cpp["path_reliability"] == pytest.approx(python_reliability, rel=1e-8)
+
+
+def test_cpp20_handles_disconnected_graph(tmp_path):
+    executable = Path("build/kablosuz_motor")
+    if not executable.exists():
+        pytest.skip("C++ binary is built only in the C++ CI job")
+    input_path = tmp_path / "disconnected.csv"
+    input_path.write_text(
+        "u,v,success_probability\n"
+        "0,1,0.9\n"
+        "2,3,0.8\n",
+        encoding="utf-8",
+    )
+    completed = subprocess.run(
+        [str(executable), str(input_path), "0"],
+        check=True, capture_output=True, text=True,
+    )
+    cpp = json.loads(completed.stdout)
+    assert cpp["mst_connected"] is False
+    assert cpp["log_cost"] is None
+    assert cpp["path"] == []
+    assert cpp["path_reliability"] == 0.0
+    assert cpp["bridges"] == [[0, 1], [2, 3]]
