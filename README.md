@@ -105,3 +105,12 @@ g++ -std=c++20 -O3 -o kablosuz_motor_bench \
 5. E. W. Dijkstra (1959), *Numer. Math.*, 1, 269–271. DOI: `10.1007/BF01386390`
 6. J. B. Kruskal (1956), *Proc. AMS*, 7(1), 48–50. DOI: `10.1090/S0002-9939-1956-0078686-7`
 7. N. Jadhav et al. (2026), *IEEE RA-L*. DOI: `10.1109/LRA.2026.3711857`
+---
+
+## Author & Contact
+- **Haluk Can Sarıöz** — System & Test Engineer @ TÜBİTAK BİLGEM
+- **Portfolio:** `https://halukcansarioz.github.io/`
+- **LinkedIn:** `https://www.linkedin.com/in/halukcan-sar%C4%B1%C3%B6z/`
+- **GitHub:** `https://github.com/halukcansarioz`
+- **X:** `https://x.com/OzHalukcan`
+- **Email:** `halukcansarioz19@gmail.com`
