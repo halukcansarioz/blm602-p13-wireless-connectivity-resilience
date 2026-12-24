@@ -12,8 +12,9 @@
 - [x] Kruskal MST, greedy bridge-cut augmentation, and 2-edge-connectivity-preserving pruning.
 - [x] Dense λ₂ reference and Metropolis neighbour-consensus iteration simulator.
 - [x] Optional CuPy/CUDA λ₂ implementation (GPU execution and benchmarking remain).
-- [x] C++20 CSR loader, Tarjan and Log-Dijkstra; CI compares bridge sets and shortest-route reliability against Python.
+- [x] C++20 CSR loader, iterative Tarjan (bridges + articulation points), DSU-based Kruskal MST, and Log-Dijkstra; CI compares bridge sets, articulation-point count, MST metrics, shortest-route reliability, and standardized edge-count schema against Python.
 - [x] Python unit tests, original N0–N5 learning notebooks, RF demo runner, and experiment protocol.
+- [x] Automated Turkish terminology check (`araclar/terim_denetimi.py`) in GitHub Actions CI and versioned releases (`v1.0.0`–`v1.1.0`).
 - [x] GitHub Actions: Python tests, end-to-end RF demo, C++20 build, and cross-language parity.
 - [x] Reproducible defense-material generator; GitHub Actions exports editable PPTX/DOCX and PDF files to `docs/deliverables/`.
 
