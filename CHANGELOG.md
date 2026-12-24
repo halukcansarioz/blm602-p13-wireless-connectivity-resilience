@@ -2,6 +2,12 @@
 
 All notable changes to `blm602-p13-wireless-connectivity-resilience` are documented in this file.
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- Iterative articulation-point detection (`articulation_point_count`, `articulation_points`) and DSU-based Kruskal MST (`mst_connected`, `mst_edge_count`, `mst_total_cost`, `mst_edges`) in `cpp/src/kablosuz_motor.cpp` (`a77a8f3`).
+- Python/C++20 parity assertions for articulation-point count and Kruskal MST metrics in `tests/test_cpp_parity.py` (`cfe6991`).
+
 ## [1.0.3] - 2026-12-23
 
 ### Changed
